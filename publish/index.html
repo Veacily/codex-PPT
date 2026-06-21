@@ -1,0 +1,1233 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>手作作品展示与橱窗</title>
+    <style>
+      :root {
+        --bg: #fff8f2;
+        --panel: rgba(255, 252, 248, 0.92);
+        --text: #4c4050;
+        --muted: #8c7d8a;
+        --line: #eadfd6;
+        --shadow: 0 18px 50px rgba(146, 112, 128, 0.12);
+        --pink: #f3b7c9;
+        --purple: #dccfff;
+        --blue: #b9d9ff;
+        --good: #cbeed8;
+        --pre: #ddd0ff;
+        --off: #d9cddd;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(243, 183, 201, 0.18), transparent 28%),
+          radial-gradient(circle at top right, rgba(184, 217, 255, 0.2), transparent 24%),
+          radial-gradient(circle at center bottom, rgba(220, 207, 255, 0.14), transparent 32%),
+          linear-gradient(180deg, #fffdf9 0%, #fff7f1 100%);
+        min-height: 100vh;
+      }
+
+      .shell {
+        width: min(1200px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 28px 0 72px;
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid rgba(234, 223, 214, 0.8);
+        border-radius: 32px;
+        background:
+          linear-gradient(135deg, rgba(255, 255, 255, 0.86), rgba(255, 247, 241, 0.92)),
+          linear-gradient(135deg, rgba(243, 183, 201, 0.18), rgba(220, 207, 255, 0.12));
+        box-shadow: var(--shadow);
+        padding: 30px;
+      }
+
+      .hero-card {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        border-radius: 26px;
+        padding: 22px;
+        border: 1px solid rgba(234, 223, 214, 0.95);
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 250, 245, 0.94)),
+          linear-gradient(135deg, rgba(243, 183, 201, 0.14), rgba(184, 217, 255, 0.12));
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 4vw, 3.8rem);
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+      }
+
+      .hero-desc {
+        margin: 0;
+        max-width: 52rem;
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.9;
+      }
+
+      .hero-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(234, 223, 214, 0.95);
+        background: rgba(255, 255, 255, 0.82);
+        font-size: 14px;
+      }
+
+      .portrait {
+        display: grid;
+        grid-template-columns: 106px 1fr;
+        gap: 16px;
+        align-items: center;
+      }
+
+      .portrait-badge {
+        width: 106px;
+        height: 106px;
+        border-radius: 32px;
+        background: linear-gradient(135deg, rgba(243, 183, 201, 0.96), rgba(220, 207, 255, 0.94));
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        overflow: hidden;
+      }
+
+      .portrait-badge img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .portrait-title {
+        margin: 0 0 8px;
+        font-size: 1.18rem;
+      }
+
+      .portrait-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .mini-tag {
+        padding: 8px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.86);
+        border: 1px solid rgba(234, 223, 214, 0.95);
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .entry-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .entry-card {
+        appearance: none;
+        border: 1px solid rgba(234, 223, 214, 0.95);
+        border-radius: 22px;
+        padding: 16px;
+        text-align: left;
+        cursor: pointer;
+        background: rgba(255, 255, 255, 0.84);
+        color: var(--text);
+        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      }
+
+      .entry-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 30px rgba(146, 112, 128, 0.1);
+        border-color: rgba(243, 183, 201, 0.35);
+      }
+
+      .entry-card.pink { background: linear-gradient(180deg, rgba(255, 241, 246, 0.92), rgba(243, 183, 201, 0.44)); }
+      .entry-card.blue { background: linear-gradient(180deg, rgba(238, 246, 255, 0.95), rgba(184, 217, 255, 0.42)); }
+
+      .entry-card strong {
+        display: block;
+        font-size: 1rem;
+        margin-bottom: 8px;
+      }
+
+      .entry-card span {
+        display: block;
+        font-size: 13px;
+        color: rgba(88, 71, 89, 0.82);
+        line-height: 1.6;
+      }
+
+      .section-label {
+        margin: 18px 0 10px;
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .category-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 4px 0 16px;
+      }
+
+      .category-tag {
+        appearance: none;
+        border: 1px solid rgba(234, 223, 214, 0.95);
+        background: rgba(255, 255, 255, 0.88);
+        color: var(--text);
+        border-radius: 999px;
+        padding: 10px 14px;
+        font: inherit;
+        font-size: 13px;
+        cursor: pointer;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      }
+
+      .category-tag:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 22px rgba(146, 112, 128, 0.1);
+        border-color: rgba(243, 183, 201, 0.35);
+      }
+
+      .category-tag.active {
+        background: linear-gradient(135deg, rgba(243, 183, 201, 0.95), rgba(220, 207, 255, 0.92));
+        color: white;
+        border-color: transparent;
+      }
+
+      .section { margin-top: 22px; }
+
+      .boards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+
+      .board {
+        border-radius: 28px;
+        padding: 18px;
+        border: 1px solid rgba(234, 223, 214, 0.9);
+        background: rgba(255, 253, 249, 0.78);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(8px);
+        min-height: 640px;
+      }
+
+      .board-headline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+
+      .board-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .board-title .flower {
+        width: 40px;
+        height: 40px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        background: rgba(255, 255, 255, 0.86);
+        border: 1px solid rgba(234, 223, 214, 0.94);
+      }
+
+      .board-title h2 {
+        margin: 0;
+        font-size: 1.12rem;
+      }
+
+      .tabs {
+        display: inline-flex;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(234, 223, 214, 0.95);
+      }
+
+      .tabs button {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        border-radius: 999px;
+        color: var(--muted);
+        padding: 10px 14px;
+        font: inherit;
+        cursor: pointer;
+      }
+
+      .tabs button.active {
+        background: linear-gradient(135deg, rgba(243, 183, 201, 0.95), rgba(220, 207, 255, 0.92));
+        color: white;
+        box-shadow: 0 10px 22px rgba(243, 183, 201, 0.22);
+      }
+
+      .list {
+        display: grid;
+        gap: 14px;
+      }
+
+      .subsection + .subsection {
+        margin-top: 20px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(234, 223, 214, 0.7);
+      }
+
+      .work-card {
+        display: grid;
+        grid-template-columns: 132px 1fr;
+        gap: 14px;
+        padding: 14px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.84);
+        border: 1px solid rgba(234, 223, 214, 0.95);
+        cursor: pointer;
+        transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      }
+
+      .work-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 30px rgba(146, 112, 128, 0.1);
+        border-color: rgba(243, 183, 201, 0.35);
+      }
+
+      .thumb {
+        position: relative;
+        border-radius: 18px;
+        overflow: hidden;
+        width: 132px;
+        height: 132px;
+        background: linear-gradient(135deg, rgba(255, 227, 236, 0.9), rgba(236, 238, 255, 0.92));
+      }
+
+      .thumb img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .work-body h3 {
+        margin: 0;
+        font-size: 1.02rem;
+      }
+
+      .work-body p {
+        margin: 8px 0 10px;
+        color: var(--muted);
+        line-height: 1.75;
+        font-size: 0.94rem;
+      }
+
+      .meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(234, 223, 214, 0.95);
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+
+      .stat {
+        border-radius: 22px;
+        padding: 16px;
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid rgba(234, 223, 214, 0.95);
+      }
+
+      .stat .label {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .stat .value {
+        margin-top: 8px;
+        font-size: 1.7rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+
+      .shop-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .shop-card {
+        display: grid;
+        grid-template-columns: 132px 1fr;
+        gap: 12px;
+        padding: 12px;
+        border-radius: 20px;
+        border: 1px solid rgba(234, 223, 214, 0.95);
+        background: rgba(255, 255, 255, 0.84);
+      }
+
+      .shop-card.soldout { opacity: 0.78; }
+
+      .mini-image {
+        border-radius: 16px;
+        overflow: hidden;
+        width: 132px;
+        height: 132px;
+        background: linear-gradient(135deg, rgba(247, 206, 223, 0.9), rgba(184, 217, 255, 0.72));
+      }
+
+      .mini-image img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+      }
+
+      .shop-card h3 {
+        margin: 0;
+        font-size: 1rem;
+      }
+
+      .status-line {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 8px 0 10px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        border: 1px solid transparent;
+      }
+
+      .badge.good { background: rgba(203, 238, 216, 0.8); color: #2f6d55; }
+      .badge.pre { background: rgba(220, 207, 255, 0.8); color: #64519e; }
+      .badge.off { background: rgba(217, 205, 221, 0.72); color: #6f6072; }
+
+      .shop-card .info {
+        margin: 8px 0 12px;
+        color: var(--muted);
+        font-size: 0.92rem;
+        line-height: 1.7;
+      }
+
+      .action-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .button {
+        appearance: none;
+        border: 0;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 16px;
+        border-radius: 16px;
+        font: inherit;
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(234, 223, 214, 0.98);
+        transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+      }
+
+      .button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 12px 26px rgba(146, 112, 128, 0.12);
+      }
+
+      .button.primary {
+        background: linear-gradient(135deg, rgba(243, 183, 201, 0.96), rgba(220, 207, 255, 0.94));
+        color: white;
+        border: 0;
+      }
+
+      .button.disabled {
+        cursor: not-allowed;
+        color: #a79aa7;
+        background: rgba(242, 237, 240, 0.95);
+        box-shadow: none;
+        transform: none;
+      }
+
+      .floating-contact {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        z-index: 50;
+        border: 0;
+        cursor: pointer;
+        padding: 14px 18px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 243, 248, 0.95));
+        box-shadow: 0 18px 36px rgba(128, 92, 111, 0.16);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text);
+        border: 1px solid rgba(234, 223, 214, 0.98);
+      }
+
+      .spark {
+        width: 30px;
+        height: 30px;
+        border-radius: 999px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, rgba(243, 183, 201, 0.96), rgba(220, 207, 255, 0.96));
+        color: white;
+        font-size: 16px;
+      }
+
+      .floating-contact span { font-weight: 700; }
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(48, 34, 44, 0.38);
+        display: grid;
+        place-items: center;
+        padding: 18px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.18s ease;
+        z-index: 100;
+      }
+
+      .modal-backdrop.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .modal {
+        width: min(900px, 100%);
+        max-height: min(88vh, 920px);
+        overflow: auto;
+        border-radius: 30px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(255, 249, 244, 0.97));
+        border: 1px solid rgba(234, 223, 214, 0.98);
+        box-shadow: 0 30px 70px rgba(69, 48, 58, 0.25);
+      }
+
+      .modal.small { width: min(560px, 100%); }
+
+      .modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 18px 20px;
+        border-bottom: 1px solid rgba(234, 223, 214, 0.92);
+      }
+
+      .modal-header h3 {
+        margin: 0;
+        font-size: 1.08rem;
+      }
+
+      .close-btn {
+        appearance: none;
+        border: 0;
+        cursor: pointer;
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1px solid rgba(234, 223, 214, 0.92);
+        color: var(--text);
+        font-size: 18px;
+      }
+
+      .modal-body { padding: 20px; }
+
+      .detail-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 18px;
+      }
+
+      .detail-visual {
+        border-radius: 24px;
+        min-height: 340px;
+        overflow: hidden;
+        background:
+          linear-gradient(135deg, rgba(255, 228, 238, 0.95), rgba(236, 238, 255, 0.95)),
+          radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.75), transparent 30%);
+        border: 1px solid rgba(234, 223, 214, 0.95);
+        position: relative;
+      }
+
+      .detail-preview-image {
+        position: absolute;
+        inset: 18px;
+        width: calc(100% - 36px);
+        height: calc(100% - 36px);
+        object-fit: cover;
+        border-radius: 20px;
+      }
+
+      .detail-visual .inset {
+        position: absolute;
+        left: 32px;
+        right: 32px;
+        bottom: 22px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.82);
+        display: inline-flex;
+        justify-content: center;
+      }
+
+      .detail-visual .inset strong {
+        font-size: 1rem;
+        letter-spacing: 0.04em;
+      }
+
+      .detail-info {
+        display: grid;
+        gap: 12px;
+      }
+
+      .info-panel {
+        border-radius: 20px;
+        padding: 14px 16px;
+        border: 1px solid rgba(234, 223, 214, 0.92);
+        background: rgba(255, 255, 255, 0.9);
+      }
+
+      .info-panel .k {
+        color: var(--muted);
+        font-size: 12px;
+        margin-bottom: 6px;
+      }
+
+      .info-panel .v {
+        font-size: 0.98rem;
+        line-height: 1.8;
+      }
+
+      .detail-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 4px;
+      }
+
+      .chat-box { display: grid; gap: 14px; }
+
+      .chat-headline {
+        display: grid;
+        gap: 8px;
+      }
+
+      .chat-headline h4 {
+        margin: 0;
+        font-size: 1.08rem;
+      }
+
+      .chat-headline p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+
+      .chat-panel {
+        display: grid;
+        gap: 12px;
+        padding: 14px;
+        border-radius: 24px;
+        background:
+          linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 247, 241, 0.88)),
+          linear-gradient(135deg, rgba(220, 207, 255, 0.14), rgba(243, 183, 201, 0.12));
+        border: 1px solid rgba(234, 223, 214, 0.95);
+      }
+
+      .msg {
+        max-width: 84%;
+        padding: 12px 14px;
+        border-radius: 18px;
+        line-height: 1.8;
+        font-size: 0.95rem;
+      }
+
+      .msg.in {
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(234, 223, 214, 0.95);
+        color: #5d4e5b;
+      }
+
+      .msg.out {
+        margin-left: auto;
+        background: linear-gradient(135deg, rgba(243, 183, 201, 0.92), rgba(220, 207, 255, 0.9));
+        color: white;
+      }
+
+      .qr {
+        display: grid;
+        grid-template-columns: 140px 1fr;
+        gap: 14px;
+        align-items: center;
+        padding: 14px;
+        border-radius: 22px;
+        border: 1px solid rgba(234, 223, 214, 0.95);
+        background: rgba(255, 255, 255, 0.9);
+      }
+
+      .qr-code {
+        width: 140px;
+        height: 140px;
+        border-radius: 18px;
+        background:
+          linear-gradient(90deg, #222 10px, transparent 10px 20px, #222 20px 30px, transparent 30px 40px, #222 40px 50px, transparent 50px 60px, #222 60px 70px, transparent 70px 80px, #222 80px 90px, transparent 90px),
+          linear-gradient(#222 10px, transparent 10px 20px, #222 20px 30px, transparent 30px 40px, #222 40px 50px, transparent 50px 60px, #222 60px 70px, transparent 70px 80px, #222 80px 90px, transparent 90px);
+        background-size: 12px 12px;
+        border: 10px solid #fff;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .qr-code::before {
+        content: "";
+        position: absolute;
+        inset: 14px;
+        border-radius: 12px;
+        background:
+          radial-gradient(circle at 24px 24px, #222 0 7px, transparent 8px),
+          radial-gradient(circle at 98px 24px, #222 0 7px, transparent 8px),
+          radial-gradient(circle at 24px 98px, #222 0 7px, transparent 8px),
+          radial-gradient(circle at 90px 90px, #222 0 7px, transparent 8px),
+          linear-gradient(135deg, rgba(243, 183, 201, 0.12), rgba(184, 217, 255, 0.08));
+      }
+
+      .qr-note h5 {
+        margin: 0 0 6px;
+        font-size: 1rem;
+      }
+
+      .qr-note p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+
+      @media (max-width: 1024px) {
+        .entry-grid,
+        .boards,
+        .detail-grid,
+        .qr {
+          grid-template-columns: 1fr;
+        }
+
+        .board { min-height: auto; }
+      }
+
+      @media (max-width: 720px) {
+        .shell {
+          width: min(100% - 20px, 1200px);
+          padding-top: 14px;
+        }
+
+        .hero,
+        .board {
+          border-radius: 24px;
+          padding: 16px;
+        }
+
+        .entry-grid,
+        .work-card,
+        .shop-card,
+        .portrait,
+        .summary-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .thumb,
+        .mini-image {
+          width: 100%;
+        }
+
+        .portrait-badge {
+          width: 88px;
+          height: 88px;
+          border-radius: 26px;
+        }
+
+        .floating-contact {
+          right: 12px;
+          bottom: 12px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div class="hero-card">
+          <h1>温柔做作品的人，也认真把每一件作品交到喜欢的人手里。</h1>
+          <div class="hero-pills">
+            <div class="pill"><b>手作人 加勺芋泥</b></div>
+            <div class="pill"><b>联系方式</b> 微信私信 / 二维码</div>
+          </div>
+          <div class="portrait">
+            <div class="portrait-badge">
+              <img src="assets/avatar1.png" alt="加勺芋泥头像" />
+            </div>
+            <div>
+              <p class="hero-desc" style="margin: 0 0 12px; font-size: 0.96rem;">
+                我主要做绒花与捏捏手作，偏向柔软、可爱、带一点生活温度的作品。
+              </p>
+              <div class="portrait-meta">
+                <span class="mini-tag">代表作：绒花发簪</span>
+                <span class="mini-tag">代表作：治愈系捏捏</span>
+                <span class="mini-tag">适合礼物 / 收藏 / 购买</span>
+              </div>
+            </div>
+          </div>
+          <div class="entry-grid">
+            <button class="entry-card pink" id="jumpToWorksTop" type="button">
+              <strong>绒花作品展示</strong>
+              <span>点击查看下方绒花作品内容</span>
+            </button>
+            <button class="entry-card pink" id="jumpToNudgeTop" type="button">
+              <strong>捏捏作品展示</strong>
+              <span>点击查看下方捏捏作品内容</span>
+            </button>
+            <button class="entry-card blue" id="jumpToShopTop" type="button">
+              <strong>商品橱窗</strong>
+              <span>点击查看下方商品状态与购买信息</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="boards">
+          <section class="board" id="works-board">
+            <div class="board-headline">
+              <div class="board-title">
+                <div class="flower" aria-hidden="true">✿</div>
+                <h2>绒花作品展示</h2>
+              </div>
+            </div>
+            <div class="category-tags" aria-label="作品类别标签">
+              <button class="category-tag active" data-work-tag="works-flower" type="button">绒花作品展示</button>
+              <button class="category-tag" data-work-tag="works-nudge" type="button">捏捏作品展示</button>
+            </div>
+            <div class="subsection" id="works-flower">
+              <div class="section-label">绒花作品展示</div>
+              <div class="list" id="collectionList"></div>
+            </div>
+            <div class="subsection" id="works-nudge">
+              <div class="section-label">捏捏作品展示</div>
+              <div class="list" id="nudgeList"></div>
+            </div>
+          </section>
+
+          <section class="board" id="shop-board">
+            <div class="board-headline">
+              <div class="board-title">
+                <div class="flower" aria-hidden="true">◌</div>
+                <h2>商品橱窗</h2>
+              </div>
+            </div>
+
+            <div class="summary-grid">
+              <div class="stat">
+                <div class="label">成交数量</div>
+                <div class="value" id="dealCount">128</div>
+              </div>
+              <div class="stat">
+                <div class="label">用户评价</div>
+                <div class="value" id="reviewScore">4.9</div>
+              </div>
+            </div>
+
+            <div class="shop-list" id="shopList"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <button class="floating-contact" id="openChat" aria-haspopup="dialog" aria-controls="chatModal">
+      <span class="spark">✿</span>
+      <span>有需要随时联系</span>
+    </button>
+
+    <div class="modal-backdrop" id="detailModal" aria-hidden="true">
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+        <div class="modal-header">
+          <h3 id="detailTitle">作品详情</h3>
+          <button class="close-btn" data-close="detailModal" aria-label="关闭">×</button>
+        </div>
+        <div class="modal-body">
+            <div class="detail-grid">
+            <div class="detail-visual">
+              <img id="detailPreviewImage" class="detail-preview-image" alt="" />
+              <div class="inset">
+                <strong id="detailVisualLabel">作品预览</strong>
+              </div>
+            </div>
+            <div class="detail-info">
+              <div class="info-panel"><div class="k">作品名称</div><div class="v" id="detailName">-</div></div>
+              <div class="info-panel"><div class="k">价格</div><div class="v" id="detailPrice">-</div></div>
+              <div class="info-panel"><div class="k">基本尺寸</div><div class="v" id="detailSize">-</div></div>
+              <div class="info-panel"><div class="k">制作周期</div><div class="v" id="detailCycle">-</div></div>
+              <div class="info-panel"><div class="k">故事背景</div><div class="v" id="detailStory">-</div></div>
+              <div class="info-panel"><div class="k">材料</div><div class="v" id="detailMaterial">-</div></div>
+              <div class="detail-actions">
+                <button class="button primary" id="viewShopBtn">查看商品详情</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="chatModal" aria-hidden="true">
+      <section class="modal small" role="dialog" aria-modal="true" aria-labelledby="chatTitle">
+        <div class="modal-header">
+          <h3 id="chatTitle">联系窗口</h3>
+          <button class="close-btn" data-close="chatModal" aria-label="关闭">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="chat-box">
+            <div class="chat-headline">
+              <h4>欢迎来看看作品。</h4>
+              <p>如果你想了解更多细节，或者想继续联系，可以先扫码加微信。</p>
+            </div>
+            <div class="chat-panel">
+              <div class="msg in">你好呀，欢迎来看看我的手作作品。</div>
+              <div class="msg out">我想进一步了解。</div>
+              <div class="msg in">扫码添加微信，可能回复更快哟。</div>
+            </div>
+            <div class="qr">
+              <div class="qr-code" aria-label="微信二维码"></div>
+              <div class="qr-note">
+                <h5>微信二维码</h5>
+                <p>这里展示微信二维码，作为主要联系入口。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const works = [
+        {
+          id: "w1",
+          name: "桃粉绒花簪",
+          category: "绒花作品集",
+          size: "约 12cm × 5cm",
+          short: "桃粉色调，层次柔和清透。",
+          cycle: "2-3 天",
+          story: "以桃花为灵感，做成适合日常佩戴的温柔发簪款。",
+          material: "绒条、铜丝、金属发簪、珍珠装饰",
+          deal: 28,
+          review: "花瓣层次很漂亮，整体很轻盈。",
+          price: "¥168",
+        },
+        {
+          id: "w2",
+          name: "雾粉珍珠绒花",
+          category: "绒花作品集",
+          size: "约 13cm × 6cm",
+          short: "雾粉与珍珠感，偏温柔礼物款。",
+          cycle: "3-4 天",
+          story: "以层叠花瓣和珍珠细节做出更适合送礼的精致感。",
+          material: "绒条、金属配件、珍珠珠饰、手工上色",
+          deal: 14,
+          review: "很精致，摆拍和佩戴都好看。",
+          price: "¥198",
+        },
+        {
+          id: "w3",
+        name: "草莓奶油捏捏",
+        category: "捏捏手作",
+        size: "约 7cm × 7cm",
+        short: "草莓奶油感很强，适合做桌面摆拍。",
+        cycle: "1-2 天",
+        story: "灵感来自草莓蛋糕，把甜甜的层次感做成一颗可以放在手边的小甜品。",
+        material: "亲肤软胶、手工上色、饰面涂层",
+        deal: 51,
+        review: "颜色很柔和，放在桌上很治愈。",
+        price: "¥59",
+        },
+        {
+          id: "w4",
+        name: "玫紫云朵捏捏",
+        category: "捏捏手作",
+        size: "约 8cm × 6cm",
+        short: "粉紫配色像一朵软绵的云。",
+        cycle: "2-3 天",
+        story: "想做一颗带一点梦幻感的云朵甜品，柔和、轻盈，也很适合送礼。",
+        material: "亲肤软胶、填充材质、手工装饰",
+        deal: 35,
+        review: "上手很轻，颜色也很梦幻。",
+        price: "¥69",
+        },
+      ];
+
+      const shopExtras = {
+        w1: { statusText: "现货", buttonText: "直接结算", statusClass: "good" },
+        w2: { statusText: "预售", buttonText: "查看预售", statusClass: "pre" },
+        w3: { statusText: "现货", buttonText: "加入购物车", statusClass: "good" },
+        w4: { statusText: "售罄", buttonText: "已售罄", statusClass: "off" },
+      };
+
+      const collectionList = document.getElementById("collectionList");
+      const nudgeList = document.getElementById("nudgeList");
+      const shopList = document.getElementById("shopList");
+      const detailModal = document.getElementById("detailModal");
+      const chatModal = document.getElementById("chatModal");
+      const detailName = document.getElementById("detailName");
+      const detailPrice = document.getElementById("detailPrice");
+      const detailSize = document.getElementById("detailSize");
+      const detailCycle = document.getElementById("detailCycle");
+      const detailStory = document.getElementById("detailStory");
+      const detailMaterial = document.getElementById("detailMaterial");
+      const detailTitle = document.getElementById("detailTitle");
+      const detailVisualLabel = document.getElementById("detailVisualLabel");
+      const detailPreviewImage = document.getElementById("detailPreviewImage");
+      const viewShopBtn = document.getElementById("viewShopBtn");
+      const jumpToWorksTop = document.getElementById("jumpToWorksTop");
+      const jumpToNudgeTop = document.getElementById("jumpToNudgeTop");
+      const jumpToShopTop = document.getElementById("jumpToShopTop");
+      const workTags = document.querySelectorAll("[data-work-tag]");
+      const openChat = document.getElementById("openChat");
+      const dealCount = document.getElementById("dealCount");
+      const reviewScore = document.getElementById("reviewScore");
+
+      const imageMap = {
+        w1: "assets/flower1.png",
+        w2: "assets/flower2.png",
+        w3: "assets/nudge1.png",
+        w4: "assets/nudge2.png",
+      };
+
+      const openModal = (modalEl) => {
+        modalEl.classList.add("open");
+        modalEl.setAttribute("aria-hidden", "false");
+      };
+
+      const closeModal = (modalEl) => {
+        modalEl.classList.remove("open");
+        modalEl.setAttribute("aria-hidden", "true");
+      };
+
+      const openDetail = (id) => {
+        const work = works.find((item) => item.id === id) ?? works[0];
+        detailTitle.textContent = `作品详情 · ${work.name}`;
+        detailVisualLabel.textContent = work.name;
+        detailPreviewImage.src = imageMap[work.id];
+        detailPreviewImage.alt = work.name;
+        detailName.textContent = work.name;
+        detailPrice.textContent = work.price;
+        detailSize.textContent = work.size;
+        detailCycle.textContent = work.cycle;
+        detailStory.textContent = work.story;
+        detailMaterial.textContent = work.material;
+        openModal(detailModal);
+      };
+
+      const renderWorks = () => {
+        const list = works.filter((item) => item.category === "绒花作品集");
+        collectionList.innerHTML = list
+          .map((item) => `
+            <article class="work-card" data-id="${item.id}">
+              <div class="thumb"><img src="${imageMap[item.id]}" alt="${item.name}" loading="lazy"></div>
+              <div class="work-body">
+                <h3>${item.name}</h3>
+                <p>${item.story}</p>
+                <div class="meta-row">
+                  <span class="chip">类别 ${item.category}</span>
+                  <span class="chip">尺寸 ${item.size}</span>
+                  <span class="chip">${item.short}</span>
+                </div>
+              </div>
+            </article>
+          `)
+          .join("");
+
+        collectionList.querySelectorAll(".work-card").forEach((el) => {
+          el.addEventListener("click", () => openDetail(el.dataset.id));
+        });
+      };
+
+      const renderNudge = () => {
+        const list = works.filter((item) => item.category === "捏捏手作");
+        nudgeList.innerHTML = list
+          .map((item) => `
+            <article class="work-card" data-id="${item.id}">
+              <div class="thumb"><img src="${imageMap[item.id]}" alt="${item.name}" loading="lazy"></div>
+              <div class="work-body">
+                <h3>${item.name}</h3>
+                <p>${item.story}</p>
+                <div class="meta-row">
+                  <span class="chip">类别 ${item.category}</span>
+                  <span class="chip">尺寸 ${item.size}</span>
+                  <span class="chip">${item.short}</span>
+                </div>
+              </div>
+            </article>
+          `)
+          .join("");
+
+        nudgeList.querySelectorAll(".work-card").forEach((el) => {
+          el.addEventListener("click", () => openDetail(el.dataset.id));
+        });
+      };
+
+      const renderShop = () => {
+        shopList.innerHTML = works
+          .map((item) => {
+            const extra = shopExtras[item.id];
+            return `
+              <article class="shop-card ${extra.statusClass === "off" ? "soldout" : ""}">
+                <div class="mini-image"><img src="${imageMap[item.id]}" alt="${item.name}" loading="lazy"></div>
+                <div>
+                  <h3>${item.name}</h3>
+                  <div class="status-line">
+                    <span class="badge ${extra.statusClass}">${extra.statusText}</span>
+                    <span class="badge" style="background:rgba(255,255,255,0.85);color:var(--muted);border-color:rgba(234,223,214,0.95)">成交 ${item.deal}</span>
+                    <span class="badge" style="background:rgba(255,255,255,0.85);color:var(--muted);border-color:rgba(234,223,214,0.95)">评价 ${item.review}</span>
+                  </div>
+                  <div class="info">${item.price} · ${item.size} · ${item.category}</div>
+                  <div class="action-row">
+                    <button class="button ${extra.statusClass === "off" ? "disabled" : "primary"}" ${extra.statusClass === "off" ? "disabled" : ""}>${extra.buttonText}</button>
+                    <button class="button" data-focus-detail="${item.id}">查看详情</button>
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+        shopList.querySelectorAll("[data-focus-detail]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            openDetail(btn.dataset.focusDetail);
+          });
+        });
+      };
+
+      jumpToWorksTop.addEventListener("click", () => {
+        document.getElementById("works-board").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      jumpToNudgeTop.addEventListener("click", () => {
+        document.getElementById("works-nudge").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      jumpToShopTop.addEventListener("click", () => {
+        document.getElementById("shop-board").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      workTags.forEach((tag) => {
+        tag.addEventListener("click", () => {
+          workTags.forEach((item) => item.classList.remove("active"));
+          tag.classList.add("active");
+          const target = document.getElementById(tag.dataset.workTag);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      viewShopBtn.addEventListener("click", () => {
+        closeModal(detailModal);
+        document.getElementById("shop-board").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      openChat.addEventListener("click", () => openModal(chatModal));
+
+      [detailModal, chatModal].forEach((modal) => {
+        modal.addEventListener("click", (event) => {
+          if (event.target === modal) closeModal(modal);
+        });
+      });
+
+      document.addEventListener("click", (event) => {
+        const closeTarget = event.target.closest("[data-close]");
+        if (closeTarget) {
+          closeModal(document.getElementById(closeTarget.dataset.close));
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          closeModal(detailModal);
+          closeModal(chatModal);
+        }
+      });
+
+      dealCount.textContent = works.reduce((sum, item) => sum + item.deal, 0);
+      reviewScore.textContent = "4.9";
+      renderWorks();
+      renderNudge();
+      renderShop();
+    </script>
+  </body>
+</html>

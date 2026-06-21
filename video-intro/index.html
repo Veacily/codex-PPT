@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>手作作品网页介绍视频</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #fbf7f3;
+        --panel: #fffdfb;
+        --panel-2: rgba(255, 255, 255, 0.82);
+        --text: #3f3240;
+        --muted: #66566a;
+        --line: #eadce4;
+        --accent: #f4bed0;
+        --accent-2: #d7c4ff;
+        --accent-3: #b9d9ff;
+        --accent-4: #f9e7ac;
+        --shadow: 0 24px 70px rgba(133, 92, 117, 0.14);
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 15% 12%, rgba(244, 190, 208, 0.55), transparent 30%),
+          radial-gradient(circle at 82% 20%, rgba(215, 196, 255, 0.45), transparent 28%),
+          radial-gradient(circle at 55% 82%, rgba(185, 217, 255, 0.28), transparent 28%),
+          linear-gradient(180deg, #fffdfb 0%, var(--bg) 100%);
+        color: var(--text);
+        font-family: sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      #root {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .orbs {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(18px);
+        opacity: 0.65;
+      }
+
+      .orb-a {
+        width: 340px;
+        height: 340px;
+        left: -70px;
+        top: -20px;
+        background: rgba(244, 190, 208, 0.52);
+      }
+
+      .orb-b {
+        width: 420px;
+        height: 420px;
+        right: 120px;
+        top: -110px;
+        background: rgba(215, 196, 255, 0.38);
+      }
+
+      .orb-c {
+        width: 520px;
+        height: 520px;
+        right: 80px;
+        bottom: -240px;
+        background: rgba(185, 217, 255, 0.3);
+      }
+
+      .ghost {
+        position: absolute;
+        color: rgba(79, 64, 81, 0.05);
+        font-family: serif;
+        font-size: 200px;
+        line-height: 0.9;
+        letter-spacing: -0.08em;
+        pointer-events: none;
+        white-space: nowrap;
+      }
+
+      .ghost-left {
+        left: 24px;
+        top: 146px;
+      }
+
+      .ghost-right {
+        right: 20px;
+        bottom: 98px;
+      }
+
+      .scene-content {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        padding: 62px 72px 50px;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        gap: 26px;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 24px;
+        color: var(--muted);
+      }
+
+      .brand-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 18px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.76);
+        border: 1.5px solid rgba(234, 220, 228, 0.95);
+        box-shadow: 0 12px 26px rgba(122, 88, 107, 0.08);
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      .brand-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        box-shadow: 0 0 0 6px rgba(244, 190, 208, 0.24);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(360px, 0.95fr) minmax(880px, 1.35fr);
+        gap: 34px;
+        align-items: stretch;
+      }
+
+      .intro-copy {
+        padding: 28px 24px 0 8px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        gap: 20px;
+      }
+
+      h1 {
+        margin: 0;
+        max-width: 620px;
+        font-family: serif;
+        font-size: 104px;
+        line-height: 0.95;
+        font-weight: 800;
+        letter-spacing: -0.06em;
+      }
+
+      .lead {
+        margin: 0;
+        max-width: 520px;
+        color: var(--muted);
+        font-size: 30px;
+        line-height: 1.55;
+        font-weight: 500;
+      }
+
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .chip {
+        padding: 12px 18px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.84);
+        border: 1.5px solid rgba(234, 220, 228, 0.95);
+        color: var(--text);
+        font-size: 17px;
+        font-weight: 700;
+        box-shadow: 0 10px 22px rgba(123, 88, 108, 0.06);
+      }
+
+      .browser-shell {
+        position: relative;
+        border-radius: 34px;
+        background: rgba(255, 255, 255, 0.84);
+        border: 1.5px solid rgba(234, 220, 228, 0.95);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .browser-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 48px;
+        padding: 0 18px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(248, 241, 247, 0.96));
+        border-bottom: 1px solid rgba(234, 220, 228, 0.9);
+      }
+
+      .browser-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: #f1b6c9;
+      }
+
+      .browser-dot:nth-child(2) {
+        background: #d6c0ff;
+      }
+
+      .browser-dot:nth-child(3) {
+        background: #b9d9ff;
+      }
+
+      .browser-title {
+        margin-left: 10px;
+        color: var(--muted);
+        font-size: 15px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .browser-stage {
+        width: 100%;
+        height: 610px;
+        overflow: hidden;
+      }
+
+      .track {
+        width: 2460px;
+        height: 100%;
+        display: flex;
+        will-change: transform;
+      }
+
+      .panel {
+        position: relative;
+        width: 820px;
+        height: 100%;
+        padding: 30px 28px 28px;
+        flex: 0 0 820px;
+        border-right: 1px solid rgba(234, 220, 228, 0.72);
+        background:
+          radial-gradient(circle at 14% 12%, rgba(244, 190, 208, 0.18), transparent 28%),
+          radial-gradient(circle at 84% 18%, rgba(215, 196, 255, 0.18), transparent 24%),
+          rgba(255, 255, 255, 0.48);
+      }
+
+      .panel:nth-child(2) {
+        background:
+          radial-gradient(circle at 18% 12%, rgba(215, 196, 255, 0.18), transparent 28%),
+          radial-gradient(circle at 80% 20%, rgba(185, 217, 255, 0.18), transparent 24%),
+          rgba(255, 255, 255, 0.48);
+      }
+
+      .panel:nth-child(3) {
+        background:
+          radial-gradient(circle at 20% 18%, rgba(185, 217, 255, 0.2), transparent 26%),
+          radial-gradient(circle at 82% 18%, rgba(249, 231, 172, 0.16), transparent 22%),
+          rgba(255, 255, 255, 0.48);
+      }
+
+      .panel-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 16px;
+      }
+
+      .panel-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        width: fit-content;
+        padding: 10px 15px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1.5px solid rgba(234, 220, 228, 0.95);
+        color: var(--muted);
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      .panel-title {
+        margin: 16px 0 0;
+        font-family: serif;
+        font-size: 34px;
+        line-height: 1.08;
+        letter-spacing: -0.05em;
+      }
+
+      .panel-sub {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.45;
+      }
+
+      .work-tabs {
+        display: flex;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .work-tab {
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.9);
+        border: 1.5px solid rgba(234, 220, 228, 0.95);
+        color: var(--muted);
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .work-list,
+      .shop-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .work-card,
+      .shop-card {
+        display: grid;
+        grid-template-columns: 120px 1fr;
+        gap: 12px;
+        padding: 14px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.88);
+        border: 1.5px solid rgba(234, 220, 228, 0.95);
+        box-shadow: 0 14px 26px rgba(121, 88, 108, 0.08);
+      }
+
+      .work-card img,
+      .shop-card img {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 20px;
+        display: block;
+        background: #fff;
+      }
+
+      .card-title {
+        margin: 0;
+        font-size: 22px;
+        line-height: 1.08;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+      }
+
+      .card-copy {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.45;
+      }
+
+      .card-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .tag {
+        padding: 7px 10px;
+        border-radius: 999px;
+        background: rgba(250, 250, 250, 0.94);
+        border: 1.25px solid rgba(234, 220, 228, 0.92);
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .status-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .status {
+        padding: 7px 11px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+        border: 1.25px solid rgba(234, 220, 228, 0.92);
+        background: rgba(255, 255, 255, 0.92);
+      }
+
+      .status.hot {
+        background: rgba(244, 190, 208, 0.22);
+        color: #8d4f6a;
+      }
+
+      .status.green {
+        background: rgba(198, 235, 212, 0.42);
+        color: #487354;
+      }
+
+      .status.blue {
+        background: rgba(185, 217, 255, 0.38);
+        color: #4b6a87;
+      }
+
+      .price-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        margin-top: 10px;
+        color: var(--text);
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      .price {
+        color: #7e4d69;
+        font-size: 22px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .shop-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .stat {
+        padding: 16px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1.5px solid rgba(234, 220, 228, 0.95);
+        box-shadow: 0 12px 24px rgba(121, 88, 108, 0.06);
+      }
+
+      .stat-label {
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .stat-value {
+        margin-top: 6px;
+        font-size: 46px;
+        line-height: 1;
+        font-weight: 900;
+        letter-spacing: -0.06em;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .contact-card {
+        margin-top: 16px;
+        padding: 18px;
+        border-radius: 26px;
+        background: linear-gradient(135deg, rgba(244, 190, 208, 0.22), rgba(215, 196, 255, 0.24));
+        border: 1.5px solid rgba(234, 220, 228, 0.95);
+      }
+
+      .contact-title {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+      }
+
+      .contact-copy {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      .qr-block {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: 138px 1fr;
+        gap: 14px;
+        align-items: center;
+        padding: 16px;
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.92);
+        border: 1.5px solid rgba(234, 220, 228, 0.95);
+      }
+
+      .qr-grid {
+        width: 138px;
+        height: 138px;
+        border-radius: 18px;
+        background:
+          radial-gradient(circle at 25% 28%, #2d2d2d 0 8%, transparent 9%),
+          radial-gradient(circle at 72% 74%, #2d2d2d 0 7%, transparent 8%),
+          radial-gradient(circle at 58% 33%, #2d2d2d 0 6%, transparent 7%),
+          repeating-linear-gradient(90deg, #2d2d2d 0 4px, transparent 4px 16px),
+          repeating-linear-gradient(0deg, #2d2d2d 0 4px, transparent 4px 16px),
+          #191919;
+        box-shadow: inset 0 0 0 10px #191919, 0 14px 24px rgba(31, 31, 31, 0.12);
+      }
+
+      .qr-text {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .qr-text h3 {
+        margin: 0;
+        font-size: 24px;
+        line-height: 1.08;
+        font-weight: 900;
+      }
+
+      .qr-text p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      .cta-bubble {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 12px;
+        width: fit-content;
+        padding: 12px 16px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.88);
+        border: 1.5px solid rgba(234, 220, 228, 0.95);
+        color: var(--text);
+        font-size: 15px;
+        font-weight: 700;
+      }
+
+      .pulse {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #8f7af9;
+        box-shadow: 0 0 0 0 rgba(143, 122, 249, 0.38);
+      }
+
+      .subtitle-card {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 16px;
+        align-items: center;
+        padding: 18px 20px;
+        border-radius: 26px;
+        background: rgba(255, 255, 255, 0.84);
+        border: 1.5px solid rgba(234, 220, 228, 0.95);
+        box-shadow: 0 14px 28px rgba(123, 88, 108, 0.08);
+      }
+
+      .subtitle-index {
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, rgba(244, 190, 208, 0.28), rgba(215, 196, 255, 0.32));
+        color: #7c5775;
+        font-size: 16px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      .subtitle-text {
+        font-size: 20px;
+        line-height: 1.35;
+        font-weight: 700;
+        color: var(--text);
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .subtitle-meter {
+        width: 220px;
+        height: 10px;
+        border-radius: 999px;
+        background: rgba(236, 226, 232, 0.92);
+        overflow: hidden;
+      }
+
+      .subtitle-fill {
+        width: 100%;
+        height: 100%;
+        transform-origin: left center;
+        transform: scaleX(0);
+        background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+      }
+
+      .top-line {
+        position: absolute;
+        left: 72px;
+        right: 72px;
+        top: 34px;
+        height: 2px;
+        background: linear-gradient(90deg, rgba(244, 190, 208, 0), rgba(244, 190, 208, 0.85), rgba(215, 196, 255, 0.55), rgba(185, 217, 255, 0));
+        border-radius: 999px;
+      }
+
+      .caption-rail {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20.4" data-width="1920" data-height="1080">
+      <audio id="voice" data-start="0" data-duration="20.4" data-track-index="0" data-volume="1" src="assets/narration.wav"></audio>
+
+      <div class="orbs" data-no-capture>
+        <div class="orb orb-a"></div>
+        <div class="orb orb-b"></div>
+        <div class="orb orb-c"></div>
+      </div>
+      <div class="ghost ghost-left" data-no-capture>绒花</div>
+      <div class="ghost ghost-right" data-no-capture>捏捏</div>
+      <div class="top-line" data-no-capture></div>
+
+      <div class="scene-content">
+        <div class="topbar">
+          <div class="brand-chip">
+            <span class="brand-dot" aria-hidden="true"></span>
+            手作人 加勺芋泥
+          </div>
+        </div>
+
+        <div class="hero">
+          <section class="intro-copy">
+            <h1>让绒花和捏捏作品，在同一页里被看见。</h1>
+            <p class="lead">镜头会顺着语音往前走，先看左边的作品展示，再看到右边的在售与预售商品，最后停在扫码联系的入口。</p>
+            <div class="chip-row">
+              <div class="chip">作品展示</div>
+              <div class="chip">商品橱窗</div>
+              <div class="chip">私信联系</div>
+              <div class="chip">扫码下单</div>
+            </div>
+          </section>
+
+          <section class="browser-shell" aria-label="网页内容预览">
+            <div class="browser-bar" aria-hidden="true">
+              <span class="browser-dot"></span>
+              <span class="browser-dot"></span>
+              <span class="browser-dot"></span>
+              <span class="browser-title">作品内容预览</span>
+            </div>
+            <div class="browser-stage">
+              <div class="track" id="track" data-layout-allow-overflow>
+                <section class="panel panel-left">
+                  <div class="panel-head">
+                    <div>
+                      <div class="panel-label">作品展示</div>
+                      <div class="panel-title">绒花作品与捏捏作品</div>
+                      <p class="panel-sub">左边先看作品图片、尺寸和简介，方便快速浏览整个作品集。</p>
+                    </div>
+                  </div>
+
+                  <div class="work-tabs">
+                    <div class="work-tab">绒花作品展示</div>
+                    <div class="work-tab">捏捏作品展示</div>
+                  </div>
+
+                  <div class="work-list">
+                    <article class="work-card">
+                      <img src="assets/flower1.png" alt="桃粉绒花簪" />
+                      <div>
+                        <h3 class="card-title">桃粉绒花簪</h3>
+                        <p class="card-copy">花瓣层层展开，像春天开在发间的一朵小花，适合日常佩戴和礼物赠送。</p>
+                        <div class="card-tags">
+                          <span class="tag">类别 绒花作品集</span>
+                          <span class="tag">尺寸 约 12cm × 5cm</span>
+                        </div>
+                      </div>
+                    </article>
+
+                    <article class="work-card">
+                      <img src="assets/nudge1.png" alt="草莓奶油捏捏" />
+                      <div>
+                        <h3 class="card-title">草莓奶油捏捏</h3>
+                        <p class="card-copy">软软的手感配上甜甜的草莓感，很适合放在桌面当作轻松的小陪伴。</p>
+                        <div class="card-tags">
+                          <span class="tag">类别 捏捏手作</span>
+                          <span class="tag">尺寸 约 7cm × 7cm</span>
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+
+                <section class="panel panel-middle">
+                  <div class="panel-head">
+                    <div>
+                      <div class="panel-label">商品橱窗</div>
+                      <div class="panel-title">在售和预售的商品信息</div>
+                      <p class="panel-sub">右侧能看到现货、预售、价格、成交数量和评价，方便直接转到购买。</p>
+                    </div>
+                  </div>
+
+                  <div class="shop-stats">
+                    <div class="stat">
+                      <div class="stat-label">成交数量</div>
+                      <div class="stat-value">128</div>
+                    </div>
+                    <div class="stat">
+                      <div class="stat-label">用户评价</div>
+                      <div class="stat-value">4.9</div>
+                    </div>
+                  </div>
+
+                  <div class="shop-list">
+                    <article class="shop-card">
+                      <img src="assets/flower2.png" alt="雾粉珍珠绒花" />
+                      <div>
+                        <h3 class="card-title">雾粉珍珠绒花</h3>
+                        <div class="status-row">
+                          <span class="status hot">预售</span>
+                          <span class="status blue">评价 做工细致</span>
+                          <span class="status green">成交 14</span>
+                        </div>
+                        <div class="price-row">
+                          <span class="price">¥198</span>
+                          <span>约 13cm × 6cm</span>
+                          <span>绒花作品集</span>
+                        </div>
+                      </div>
+                    </article>
+
+                    <article class="shop-card">
+                      <img src="assets/nudge2.png" alt="玫紫云朵捏捏" />
+                      <div>
+                        <h3 class="card-title">玫紫云朵捏捏</h3>
+                        <div class="status-row">
+                          <span class="status green">现货</span>
+                          <span class="status blue">评价 很治愈</span>
+                          <span class="status hot">成交 35</span>
+                        </div>
+                        <div class="price-row">
+                          <span class="price">¥69</span>
+                          <span>约 8cm × 6cm</span>
+                          <span>捏捏手作</span>
+                        </div>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+
+                <section class="panel panel-right">
+                  <div class="panel-head">
+                    <div>
+                      <div class="panel-label">联系与下单</div>
+                      <div class="panel-title">扫码联系，继续了解</div>
+                      <p class="panel-sub">如果喜欢，可以直接扫码下单；有定制需求或想沟通，也可以随时联系。</p>
+                    </div>
+                  </div>
+
+                  <div class="contact-card">
+                    <p class="contact-title">扫码添加微信，可能回复更快哟。</p>
+                    <p class="contact-copy">这里把联系入口放在最顺手的位置，让浏览、下单和沟通连在一起。</p>
+
+                    <div class="qr-block">
+                      <div class="qr-grid" aria-hidden="true"></div>
+                      <div class="qr-text">
+                        <h3>微信二维码</h3>
+                        <p>如果你想了解更多细节、确认现货，或者有其他定制想法，都可以在这里继续联系我。</p>
+                        <div class="cta-bubble">
+                          <span class="pulse" aria-hidden="true"></span>
+                          私信 / 扫码 / 咨询
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                </section>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="caption-rail">
+          <div class="subtitle-card">
+            <div class="subtitle-index" id="subtitleIndex">01 / 04</div>
+            <div class="subtitle-text" id="subtitleText">这是一个手作作品的展示网页。</div>
+            <div class="subtitle-meter" aria-hidden="true"><span class="subtitle-fill" id="subtitleFill"></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      const subtitleIndex = document.getElementById("subtitleIndex");
+      const subtitleText = document.getElementById("subtitleText");
+      const subtitleFill = document.getElementById("subtitleFill");
+      const track = document.getElementById("track");
+
+      const captions = [
+        "??????????????",
+        "???????????????????",
+        "???????????????????????????",
+        "?????????????????",
+        "???????????????",
+        "?????????????????????????"
+      ];
+
+      function setCaption(index, text, duration) {
+        subtitleIndex.textContent = String(index).padStart(2, "0") + " / 06";
+        subtitleText.textContent = text;
+        gsap.set(subtitleFill, { scaleX: 0 });
+        gsap.to(subtitleFill, {
+          scaleX: 1,
+          duration,
+          ease: "none",
+          overwrite: true
+        });
+      }
+
+      tl.from(".orb-a", { opacity: 0, scale: 0.74, duration: 1.15, ease: "sine.out" }, 0.05);
+      tl.from(".orb-b", { opacity: 0, scale: 1.08, duration: 1.1, ease: "sine.out" }, 0.1);
+      tl.from(".orb-c", { opacity: 0, scale: 1.04, duration: 1.1, ease: "sine.out" }, 0.14);
+      tl.to(".orb-a", { scale: 1.08, duration: 5.2, ease: "sine.inOut", overwrite: "auto" }, 0.35);
+      tl.to(".orb-b", { scale: 0.96, duration: 5.2, ease: "sine.inOut", overwrite: "auto" }, 0.35);
+      tl.to(".orb-c", { scale: 1.06, duration: 6.0, ease: "sine.inOut", overwrite: "auto" }, 0.4);
+
+      tl.from(".ghost", { opacity: 0, y: 26, duration: 0.8, ease: "power2.out", stagger: 0.08 }, 0.08);
+      tl.from(".topbar", { opacity: 0, y: -16, duration: 0.45, ease: "power3.out" }, 0.12);
+      tl.from("h1", { opacity: 0, y: 46, duration: 0.6, ease: "expo.out" }, 0.24);
+      tl.from(".lead", { opacity: 0, y: 20, duration: 0.45, ease: "power2.out" }, 0.38);
+      tl.from(".chip", { opacity: 0, scale: 0.86, duration: 0.42, ease: "back.out(1.45)", stagger: 0.08 }, 0.5);
+      tl.from(".browser-shell", { opacity: 0, x: 64, scale: 0.96, rotate: 0.8, duration: 0.75, ease: "expo.out" }, 0.16);
+      tl.from(".browser-bar", { opacity: 0, y: -8, duration: 0.4, ease: "power2.out" }, 0.22);
+      tl.from(".subtitle-card", { opacity: 0, y: 22, duration: 0.5, ease: "power2.out" }, 0.28);
+
+      tl.from(".panel-left .work-card", { opacity: 0, y: 44, scale: 0.96, duration: 0.5, ease: "back.out(1.45)", stagger: 0.08 }, 0.9);
+      tl.from(".panel-left .work-tab", { opacity: 0, y: 12, duration: 0.35, ease: "power2.out", stagger: 0.06 }, 0.76);
+      tl.from(".panel-middle .stat", { opacity: 0, y: 32, scale: 0.94, duration: 0.45, ease: "back.out(1.4)", stagger: 0.08 }, 10.95);
+      tl.from(".panel-middle .shop-card", { opacity: 0, y: 40, scale: 0.95, duration: 0.5, ease: "back.out(1.4)", stagger: 0.08 }, 11.2);
+      tl.from(".panel-right .contact-card", { opacity: 0, y: 40, scale: 0.95, duration: 0.55, ease: "back.out(1.35)" }, 15.95);
+      tl.from(".cta-bubble", { opacity: 0, scale: 0.92, duration: 0.42, ease: "back.out(1.5)" }, 16.2);
+
+      tl.to(track, { x: -820, duration: 1.0, ease: "power3.inOut" }, 10.65);
+      tl.to(".panel-left", { opacity: 0.88, duration: 0.8, ease: "sine.inOut" }, 10.65);
+      tl.to(".panel-middle", { opacity: 1, duration: 0.8, ease: "sine.inOut" }, 10.65);
+      tl.to(".panel-right", { opacity: 0.7, duration: 0.8, ease: "sine.inOut" }, 10.65);
+
+      tl.to(track, { x: -1640, duration: 1.0, ease: "power3.inOut" }, 15.75);
+      tl.to(".panel-left", { opacity: 0.72, duration: 0.8, ease: "sine.inOut" }, 15.75);
+      tl.to(".panel-middle", { opacity: 0.86, duration: 0.8, ease: "sine.inOut" }, 15.75);
+      tl.to(".panel-right", { opacity: 1, duration: 0.8, ease: "sine.inOut" }, 15.75);
+
+      tl.call(() => setCaption(1, "这是一个手作作品的展示网页。", 3.4), null, 0.18);
+      tl.call(() => setCaption(2, "作品内容目前主要是绒花作品跟捏捏作品。", 4.0), null, 3.65);
+      tl.call(() => setCaption(3, "在左边这个板块，你可以先看到绒花作品和捏捏作品的展示。", 3.6), null, 7.7);
+      tl.call(() => setCaption(4, "右侧则是一些在售和预售的商品信息。", 3.9), null, 11.05);
+      tl.call(() => setCaption(5, "如果你喜欢，可以直接扫码下单。", 2.6), null, 15.0);
+      tl.call(() => setCaption(6, "如果有其他定制需求或是需要沟通，也可以随时联系我。", 2.6), null, 17.55);
+
+      tl.to(".subtitle-card", { scale: 1.01, duration: 0.35, ease: "sine.inOut" }, 10.95);
+      tl.to(".subtitle-card", { scale: 1.02, duration: 0.35, ease: "sine.inOut" }, 15.95);
+      tl.to(".subtitle-card", { scale: 1, duration: 0.35, ease: "sine.inOut" }, 18.8);
+
+      window.__timelines.main = tl;
+    </script>
+  </body>
+</html>
