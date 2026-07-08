@@ -1493,6 +1493,416 @@
         will-change: transform;
       }
 
+      .member-entry {
+        border: 1px solid rgba(180, 95, 58, 0.22);
+        box-shadow: 0 14px 28px rgba(111, 80, 98, 0.08);
+      }
+
+      .member-entry strong {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .member-entry strong::before {
+        content: "◌";
+        font-size: 12px;
+        color: var(--terracotta);
+      }
+
+      .member-board {
+        margin-top: 18px;
+      }
+
+      .member-board[hidden] {
+        display: none !important;
+      }
+
+      .account-shell {
+        max-width: 1180px;
+        margin: 28px auto 0;
+        padding: 0 20px 30px;
+      }
+
+      .account-shell[hidden] {
+        display: none !important;
+      }
+
+      .account-shell-inner {
+        border-radius: 32px;
+        border: 1px solid rgba(229, 216, 208, 0.9);
+        background: rgba(255, 250, 244, 0.95);
+        box-shadow: var(--shadow-3);
+        padding: 24px;
+      }
+
+      .member-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: 16px;
+      }
+
+      .member-panel {
+        background: rgba(255, 255, 255, 0.88);
+        border: 1px solid rgba(229, 216, 208, 0.98);
+        border-radius: 28px;
+        box-shadow: var(--shadow-2);
+        padding: 18px;
+      }
+
+      .member-panel h3 {
+        margin: 0 0 8px;
+        font-size: 17px;
+      }
+
+      .member-summary {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+
+      .member-stat {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 246, 235, 0.95));
+        border: 1px solid rgba(229, 216, 208, 0.92);
+        border-radius: 22px;
+        padding: 14px 16px;
+      }
+
+      .member-stat .label {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .member-stat .value {
+        margin-top: 8px;
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--ink);
+      }
+
+      .member-board-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+
+      .member-board-badge {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 40;
+        display: inline-flex;
+        align-items: center;
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(229, 216, 208, 0.95);
+        background: rgba(255, 250, 244, 0.94);
+        color: var(--ink);
+        font-weight: 700;
+        box-shadow: var(--shadow-1);
+        cursor: pointer;
+        font: inherit;
+        backdrop-filter: blur(12px);
+      }
+
+      .member-board-badge::before {
+        content: "◌";
+        margin-right: 8px;
+        color: var(--terracotta);
+      }
+
+      @media (max-width: 760px) {
+        .member-board-badge {
+          top: 12px;
+          right: 12px;
+          padding: 8px 12px;
+          font-size: 13px;
+        }
+      }
+
+      .member-switches {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .member-switch {
+        border: 1px solid rgba(229, 216, 208, 0.95);
+        background: rgba(255, 255, 255, 0.82);
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 12px 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+      }
+
+      .member-switch.active {
+        background: linear-gradient(135deg, rgba(239, 183, 230, 0.95), rgba(252, 219, 192, 0.95));
+        color: #fff;
+        border-color: transparent;
+        box-shadow: 0 10px 22px rgba(228, 155, 196, 0.22);
+      }
+
+      .member-switch:focus-visible {
+        outline: 3px solid rgba(192, 158, 243, 0.35);
+        outline-offset: 2px;
+      }
+
+      .member-panel--full {
+        min-height: 280px;
+      }
+
+      .member-panel--full h3 {
+        margin: 0 0 6px;
+      }
+
+      .member-content-grid {
+        display: grid;
+        gap: 14px;
+      }
+
+      .member-card-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .member-card {
+        display: grid;
+        gap: 6px;
+        padding: 14px;
+        border-radius: 20px;
+        border: 1px solid rgba(229, 216, 208, 0.82);
+        background: rgba(255, 251, 247, 0.9);
+      }
+
+      .member-card .title-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .member-card .title {
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .member-card .sub {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .member-table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 20px;
+        table-layout: fixed;
+      }
+
+      .member-table th,
+      .member-table td {
+        padding: 10px 12px;
+        border-bottom: 1px solid rgba(229, 216, 208, 0.8);
+        text-align: left;
+        vertical-align: top;
+        font-size: 14px;
+        word-break: break-word;
+      }
+
+      .member-table th {
+        color: var(--muted);
+        font-weight: 600;
+        background: rgba(246, 235, 227, 0.58);
+      }
+
+      .member-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .role-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        background: rgba(221, 207, 255, 0.72);
+        color: #6d5da0;
+      }
+
+      .role-pill.admin {
+        background: rgba(247, 217, 164, 0.75);
+        color: #8c561f;
+      }
+
+      .member-note {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      .auth-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 16px;
+      }
+
+      .auth-panel {
+        background: rgba(255, 255, 255, 0.84);
+        border: 1px solid rgba(229, 216, 208, 0.96);
+        border-radius: 24px;
+        padding: 16px;
+      }
+
+      .auth-tabs {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .auth-tab {
+        border: 1px solid rgba(229, 216, 208, 0.96);
+        background: rgba(255, 255, 255, 0.9);
+        color: var(--text);
+        border-radius: 999px;
+        padding: 10px 16px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .auth-tab.active {
+        background: linear-gradient(135deg, var(--pink), var(--purple));
+        color: white;
+        border-color: transparent;
+      }
+
+      .auth-form {
+        display: grid;
+        gap: 12px;
+      }
+
+      .field {
+        display: grid;
+        gap: 8px;
+      }
+
+      .field label {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .field input {
+        width: 100%;
+        border: 1px solid rgba(229, 216, 208, 0.98);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.92);
+        padding: 12px 14px;
+        color: var(--text);
+        font: inherit;
+        outline: none;
+      }
+
+      .field input:focus {
+        border-color: rgba(180, 95, 58, 0.38);
+        box-shadow: 0 0 0 4px rgba(244, 204, 140, 0.18);
+      }
+
+      .auth-tip {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.65;
+      }
+
+      .test-accounts {
+        display: grid;
+        gap: 10px;
+      }
+
+      .account-card {
+        border: 1px solid rgba(229, 216, 208, 0.98);
+        border-radius: 18px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 245, 235, 0.88));
+        padding: 12px 14px;
+      }
+
+      .account-card .topline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 8px;
+        font-weight: 700;
+      }
+
+      .account-card code {
+        display: block;
+        font-size: 13px;
+        color: var(--muted);
+        word-break: break-all;
+        line-height: 1.6;
+      }
+
+      .account-card .small-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+      }
+
+      .account-card .small-actions .button {
+        padding: 8px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+      }
+
+      .checkout-summary {
+        display: grid;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .checkout-item {
+        border: 1px solid rgba(229, 216, 208, 0.96);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.88);
+        padding: 12px 14px;
+      }
+
+      .checkout-item .k {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .checkout-item .v {
+        margin-top: 6px;
+        font-weight: 700;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      .admin-banner {
+        border: 1px dashed rgba(180, 95, 58, 0.28);
+        border-radius: 20px;
+        background: rgba(255, 248, 239, 0.82);
+        padding: 14px 16px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
       @keyframes rise {
         from {
           opacity: 0;
@@ -1726,8 +2136,34 @@
 
           <div class="shop-list" id="shopList"></div>
         </section>
+
       </section>
     </main>
+
+    <button class="member-board-badge" id="openAuth" type="button">会员登录 / 注册</button>
+
+    <section class="account-shell" id="account-view" hidden>
+      <div class="account-shell-inner">
+        <div class="member-board-head">
+          <div class="board-identity">
+            <div class="board-title">
+              <h2>会员登录后，才能查看个人与后台信息</h2>
+              <p>普通会员登录后只能看到自己的收藏和订单；管理员登录后才会看到会员列表、购买次数、累计金额和订单明细。</p>
+            </div>
+          </div>
+          <button class="button secondary" id="backHomeBtn" type="button">返回首页</button>
+        </div>
+
+        <div class="member-summary" id="memberSummary"></div>
+        <div class="member-switches" id="memberSwitches"></div>
+
+        <div class="member-panel member-panel--full">
+          <h3 id="memberPanelTitle">-</h3>
+          <p class="member-note" id="memberPanelDesc">-</p>
+          <div id="memberPanelContent"></div>
+        </div>
+      </div>
+    </section>
 
     <button class="floating-contact" id="openChat" aria-haspopup="dialog" aria-controls="chatModal">
       <span class="spark">✿</span>
@@ -1789,6 +2225,65 @@
               </div>
             </div>
           </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="authModal" aria-hidden="true">
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <div class="modal-header">
+          <h3 id="authTitle">会员登录 / 注册</h3>
+          <button class="close-btn" data-close="authModal" aria-label="关闭">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="auth-grid">
+            <div class="auth-panel">
+              <div class="auth-tabs" role="tablist" aria-label="会员登录注册切换">
+                <button class="auth-tab active" data-auth-mode="login" type="button">登录</button>
+                <button class="auth-tab" data-auth-mode="register" type="button">注册</button>
+              </div>
+              <form class="auth-form" id="authForm">
+                <div class="field">
+                  <label for="authEmail">邮箱</label>
+                  <input id="authEmail" type="email" placeholder="name@example.com" autocomplete="email" required />
+                </div>
+                <div class="field">
+                  <label for="authPassword">密码</label>
+                  <input id="authPassword" type="password" placeholder="请输入密码" autocomplete="current-password" required />
+                </div>
+                <div class="field hidden" id="authNicknameField">
+                  <label for="authNickname">昵称（注册时填写）</label>
+                  <input id="authNickname" type="text" placeholder="例如：花花" autocomplete="nickname" />
+                </div>
+                <p class="auth-tip" id="authTip">登录后即可继续购买；管理员邮箱已预置为后台入口。</p>
+                <button class="button primary" type="submit" id="authSubmitBtn">登录</button>
+              </form>
+            </div>
+            <div class="auth-panel">
+              <h4 style="margin:0 0 8px;">测试账号</h4>
+              <p class="auth-tip">下面这些账号用于测试会员、管理员和购买流程。你可以直接点“填充表单”快速登录。</p>
+              <div class="test-accounts" id="testAccounts"></div>
+              <p class="member-note" style="margin-top:10px;">管理员邮箱固定为 <strong>583762112@qq.com</strong>，登录后会自动识别为 <span class="role-pill admin">admin</span>。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="checkoutModal" aria-hidden="true">
+      <section class="modal small" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+        <div class="modal-header">
+          <h3 id="checkoutTitle">结算确认</h3>
+          <button class="close-btn" data-close="checkoutModal" aria-label="关闭">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="checkout-summary" id="checkoutSummary"></div>
+          <div class="field">
+            <label for="checkoutQty">数量</label>
+            <input id="checkoutQty" type="number" min="1" value="1" />
+          </div>
+          <p class="member-note">这是测试版结算窗口，提交后会记录到本地会员订单中，方便你查看会员购买次数和金额。</p>
+          <button class="button primary" id="submitOrderBtn" type="button">提交订单</button>
         </div>
       </section>
     </div>
@@ -1881,11 +2376,43 @@
       const jumpToWorksTop = document.getElementById("jumpToWorksTop");
       const jumpToNudgeTop = document.getElementById("jumpToNudgeTop");
       const jumpToShopTop = document.getElementById("jumpToShopTop");
+      const mainShell = document.querySelector("main.shell");
+      const accountView = document.getElementById("account-view");
+      const backHomeBtn = document.getElementById("backHomeBtn");
       const tabButtons = document.querySelectorAll(".tabs button");
       const workTags = document.querySelectorAll("[data-work-tag]");
       const openChat = document.getElementById("openChat");
       const dealCount = document.getElementById("dealCount");
       const reviewScore = document.getElementById("reviewScore");
+      const memberStorageKey = "jiashaoyuni-member-demo-v1";
+      const adminEmail = "583762112@qq.com";
+      const authModal = document.getElementById("authModal");
+      const checkoutModal = document.getElementById("checkoutModal");
+      const openAuthBtn = document.getElementById("openAuth");
+      const authTitle = document.getElementById("authTitle");
+      const authTip = document.getElementById("authTip");
+      const authForm = document.getElementById("authForm");
+      const authEmail = document.getElementById("authEmail");
+      const authPassword = document.getElementById("authPassword");
+      const authNicknameField = document.getElementById("authNicknameField");
+      const authNickname = document.getElementById("authNickname");
+      const authSubmitBtn = document.getElementById("authSubmitBtn");
+      const authTabs = document.querySelectorAll("[data-auth-mode]");
+      const testAccounts = document.getElementById("testAccounts");
+      const memberSummary = document.getElementById("memberSummary");
+      const memberSwitches = document.getElementById("memberSwitches");
+      const memberPanelTitle = document.getElementById("memberPanelTitle");
+      const memberPanelDesc = document.getElementById("memberPanelDesc");
+      const memberPanelContent = document.getElementById("memberPanelContent");
+      const checkoutTitle = document.getElementById("checkoutTitle");
+      const checkoutSummary = document.getElementById("checkoutSummary");
+      const checkoutQty = document.getElementById("checkoutQty");
+      const submitOrderBtn = document.getElementById("submitOrderBtn");
+      let memberState = loadMemberState();
+      let authMode = "login";
+      let memberMode = "favorites";
+      let currentShell = "home";
+      let checkoutProduct = null;
 
       const openModal = (modalEl) => {
         modalEl.classList.add("open");
@@ -1957,7 +2484,7 @@
                   </div>
                   <div class="info">${item.price} · ${item.size} · ${item.category}</div>
                   <div class="action-row">
-                    <button class="button ${extra.statusClass === "off" ? "disabled" : "primary"}" ${extra.statusClass === "off" ? "disabled" : ""}>${extra.buttonText}</button>
+                    <button class="button ${extra.statusClass === "off" ? "disabled" : "primary"}" ${extra.statusClass === "off" ? "disabled" : ""} data-buy="${item.id}" type="button">${getPurchaseButtonLabel(item)}</button>
                     <button class="button secondary" data-focus-detail="${item.id}">查看详情</button>
                   </div>
                 </div>
@@ -1972,7 +2499,688 @@
             openDetail(btn.dataset.focusDetail);
           });
         });
+
+        shopList.querySelectorAll("[data-buy]").forEach((btn) => {
+          btn.addEventListener("click", (event) => {
+            event.stopPropagation();
+            handlePurchase(btn.dataset.buy);
+          });
+        });
       };
+
+      function createSeedState() {
+        return {
+          users: [
+            {
+              id: "admin-583762112",
+              email: adminEmail,
+              password: "Admin@123456",
+              nickname: "加勺芋泥",
+              role: "admin",
+              createdAt: "2026-07-08 10:00",
+              favorites: [],
+            },
+            {
+              id: "user-demo-1",
+              email: "demo01@yuni.cn",
+              password: "Demo@123456",
+              nickname: "花花",
+              role: "user",
+              createdAt: "2026-07-08 10:01",
+              favorites: ["w1", "w3"],
+            },
+            {
+              id: "user-demo-2",
+              email: "demo02@yuni.cn",
+              password: "Demo@123456",
+              nickname: "小桃",
+              role: "user",
+              createdAt: "2026-07-08 10:02",
+              favorites: ["w2"],
+            },
+            {
+              id: "user-demo-3",
+              email: "demo03@yuni.cn",
+              password: "Demo@123456",
+              nickname: "云云",
+              role: "user",
+              createdAt: "2026-07-08 10:03",
+              favorites: ["w4", "w1"],
+            },
+          ],
+          orders: [
+            {
+              id: "order-001",
+              userId: "user-demo-1",
+              productId: "w1",
+              productName: "桃粉绒花簪",
+              quantity: 1,
+              amount: 168,
+              status: "已支付",
+              createdAt: "2026-07-07 19:20",
+            },
+            {
+              id: "order-002",
+              userId: "user-demo-2",
+              productId: "w3",
+              productName: "草莓奶油捏捏",
+              quantity: 2,
+              amount: 118,
+              status: "已支付",
+              createdAt: "2026-07-07 20:14",
+            },
+            {
+              id: "order-003",
+              userId: "user-demo-3",
+              productId: "w2",
+              productName: "雾粉珍珠绒花",
+              quantity: 1,
+              amount: 198,
+              status: "已支付",
+              createdAt: "2026-07-08 09:12",
+            },
+          ],
+          sessionUserId: null,
+        };
+      }
+
+      function normalizeMemberState(rawState) {
+        const seed = createSeedState();
+        const safeUsers = Array.isArray(rawState?.users) && rawState.users.length ? rawState.users : seed.users;
+        const safeOrders = Array.isArray(rawState?.orders) ? rawState.orders : seed.orders;
+        const users = safeUsers.map((user) => ({
+          ...user,
+          role: user.email === adminEmail ? "admin" : user.role || "user",
+          favorites: Array.isArray(user.favorites) ? user.favorites : [],
+        }));
+
+        if (!users.some((user) => user.email === adminEmail)) {
+          users.unshift(seed.users[0]);
+        }
+
+        return {
+          users,
+          orders: safeOrders,
+          sessionUserId: rawState?.sessionUserId ?? null,
+        };
+      }
+
+      function loadMemberState() {
+        try {
+          const raw = localStorage.getItem(memberStorageKey);
+          if (!raw) {
+            const seed = createSeedState();
+            localStorage.setItem(memberStorageKey, JSON.stringify(seed));
+            return seed;
+          }
+          return normalizeMemberState(JSON.parse(raw));
+        } catch (error) {
+          const seed = createSeedState();
+          localStorage.setItem(memberStorageKey, JSON.stringify(seed));
+          return seed;
+        }
+      }
+
+      function saveMemberState() {
+        localStorage.setItem(memberStorageKey, JSON.stringify(memberState));
+      }
+
+      function getCurrentUser() {
+        return memberState.users.find((user) => user.id === memberState.sessionUserId) ?? null;
+      }
+
+      function isAdmin(user) {
+        return Boolean(user && user.role === "admin");
+      }
+
+      function getOrderListForUser(userId) {
+        return memberState.orders.filter((order) => order.userId === userId);
+      }
+
+      function countOrdersForUser(userId) {
+        return getOrderListForUser(userId).length;
+      }
+
+      function amountOrdersForUser(userId) {
+        return getOrderListForUser(userId).reduce((sum, order) => sum + Number(order.amount || 0), 0);
+      }
+
+      function getFavoritesForUser(userId) {
+        const user = memberState.users.find((member) => member.id === userId);
+        return Array.isArray(user?.favorites) ? user.favorites : [];
+      }
+
+      function countFavoritesForUser(userId) {
+        return getFavoritesForUser(userId).length;
+      }
+
+      function formatMoney(value) {
+        return `￥${Number(value || 0).toFixed(0)}`;
+      }
+
+      function formatDateTime(value) {
+        return value || new Date().toLocaleString("zh-CN", { hour12: false });
+      }
+
+      function getProductById(productId) {
+        return works.find((item) => item.id === productId) ?? null;
+      }
+
+      function priceToNumber(priceText) {
+        const numeric = Number(String(priceText).replace(/[^\d.]/g, ""));
+        return Number.isFinite(numeric) ? numeric : 0;
+      }
+
+      function getPurchaseButtonLabel(item) {
+        const extra = shopExtras[item.id];
+        if (extra.statusClass === "off") {
+          return extra.buttonText;
+        }
+        if (!getCurrentUser()) {
+          return "登录后购买";
+        }
+        return extra.buttonText;
+      }
+
+      function setAuthMode(mode) {
+        authMode = mode === "register" ? "register" : "login";
+        authTabs.forEach((tab) => {
+          tab.classList.toggle("active", tab.dataset.authMode === authMode);
+        });
+        authNicknameField.classList.toggle("hidden", authMode !== "register");
+        authSubmitBtn.textContent = authMode === "register" ? "注册成为会员" : "登录";
+        authPassword.autocomplete = authMode === "register" ? "new-password" : "current-password";
+      }
+
+      function openAuthModal(mode = "login", message = "") {
+        setAuthMode(mode);
+        authTip.textContent = message || (authMode === "register" ? "注册后默认成为普通会员，购买时会自动识别登录状态。" : "登录后即可继续购买；管理员邮箱已预置为后台入口。");
+        openModal(authModal);
+        setTimeout(() => authEmail.focus(), 50);
+      }
+
+      function closeAuthModal() {
+        closeModal(authModal);
+      }
+
+      function renderTestAccounts() {
+        const items = [
+          {
+            title: "管理员账号",
+            role: "admin",
+            email: adminEmail,
+            password: "Admin@123456",
+            note: "登录后可以进入后台，查看会员列表与订单统计。",
+          },
+          {
+            title: "测试用户 01",
+            role: "user",
+            email: "demo01@yuni.cn",
+            password: "Demo@123456",
+            note: "普通会员，可直接测试购买流程。",
+          },
+          {
+            title: "测试用户 02",
+            role: "user",
+            email: "demo02@yuni.cn",
+            password: "Demo@123456",
+            note: "普通会员，可测试注册后登录和下单。",
+          },
+          {
+            title: "测试用户 03",
+            role: "user",
+            email: "demo03@yuni.cn",
+            password: "Demo@123456",
+            note: "普通会员，可测试订单明细展示。",
+          },
+        ];
+
+        testAccounts.innerHTML = items
+          .map(
+            (item) => `
+              <article class="account-card">
+                <div class="topline">
+                  <span>${item.title}</span>
+                  <span class="role-pill ${item.role === "admin" ? "admin" : ""}">${item.role}</span>
+                </div>
+                <code>邮箱：${item.email}\n密码：${item.password}</code>
+                <p class="member-note" style="margin-top:8px;">${item.note}</p>
+                <div class="small-actions">
+                  <button class="button secondary" type="button" data-fill-account="${item.email}" data-fill-password="${item.password}" data-fill-role="${item.role}">填充表单</button>
+                </div>
+              </article>
+            `,
+          )
+          .join("");
+
+        testAccounts.querySelectorAll("[data-fill-account]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            authEmail.value = btn.dataset.fillAccount || "";
+            authPassword.value = btn.dataset.fillPassword || "";
+            if (btn.dataset.fillRole === "admin") {
+              setAuthMode("login");
+            } else if (authMode !== "register") {
+              setAuthMode("login");
+            }
+          });
+        });
+      }
+
+      function renderMemberBoard() {
+        const user = getCurrentUser();
+        const adminView = isAdmin(user);
+        const hasUser = Boolean(user);
+        const favoriteIds = hasUser ? getFavoritesForUser(user.id) : [];
+        const userOrders = hasUser ? getOrderListForUser(user.id) : [];
+        const totalMembers = memberState.users.length;
+        const totalOrders = memberState.orders.length;
+        const totalAmount = memberState.orders.reduce((sum, order) => sum + Number(order.amount || 0), 0);
+        const activeMembers = memberState.users.filter((member) => member.role === "user" && countOrdersForUser(member.id) > 0).length;
+
+        if (!hasUser) {
+          memberPanelTitle.textContent = "未登录状态";
+          memberPanelDesc.textContent = "登录后，普通会员会看到自己的收藏和订单；管理员邮箱登录后，会自动切换为后台总览。";
+          memberPanelContent.innerHTML = `
+            <div class="admin-banner">
+              这里是会员测试区。请先点击右上角的“会员登录 / 注册”，使用邮箱完成登录或注册后继续查看收藏、订单与后台内容。
+            </div>
+          `;
+          memberSummary.innerHTML = "";
+          memberSwitches.innerHTML = "";
+          return;
+        }
+
+        memberSummary.innerHTML = adminView
+          ? `
+              <div class="member-stat"><div class="label">注册会员</div><div class="value">${totalMembers}</div></div>
+              <div class="member-stat"><div class="label">下单会员</div><div class="value">${activeMembers}</div></div>
+              <div class="member-stat"><div class="label">订单总数</div><div class="value">${totalOrders}</div></div>
+              <div class="member-stat"><div class="label">累计金额</div><div class="value">${formatMoney(totalAmount)}</div></div>
+            `
+          : `
+              <div class="member-stat"><div class="label">我的收藏</div><div class="value">${favoriteIds.length}</div></div>
+              <div class="member-stat"><div class="label">我的订单</div><div class="value">${userOrders.length}</div></div>
+              <div class="member-stat"><div class="label">累计金额</div><div class="value">${formatMoney(amountOrdersForUser(user.id))}</div></div>
+              <div class="member-stat"><div class="label">当前身份</div><div class="value">会员</div></div>
+            `;
+
+        const tabs = adminView
+          ? [
+              { key: "members", label: "会员列表" },
+              { key: "orders", label: "订单明细" },
+            ]
+          : [
+              { key: "favorites", label: "我的收藏" },
+              { key: "orders", label: "我的订单" },
+            ];
+
+        if (!tabs.some((tab) => tab.key === memberMode)) {
+          memberMode = adminView ? "members" : "favorites";
+        }
+
+        memberSwitches.innerHTML = tabs
+          .map(
+            (tab) => `
+              <button class="member-switch ${tab.key === memberMode ? "active" : ""}" data-member-mode="${tab.key}" type="button">${tab.label}</button>
+            `,
+          )
+          .join("");
+
+        memberSwitches.querySelectorAll("[data-member-mode]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            memberMode = btn.dataset.memberMode || memberMode;
+            renderMemberBoard();
+          });
+        });
+
+        memberPanelTitle.textContent = adminView
+          ? memberMode === "orders"
+            ? "订单明细"
+            : "会员列表"
+          : memberMode === "orders"
+            ? "我的订单"
+            : "我的收藏";
+        memberPanelDesc.textContent = adminView
+          ? memberMode === "orders"
+            ? "这里按时间倒序展示所有订单，方便你看订单号、会员、商品、数量、金额和状态。"
+            : "这里显示所有注册会员的邮箱、昵称、角色、购买次数、累计金额和注册时间。"
+          : memberMode === "orders"
+            ? "这里展示你自己的下单记录，能看到商品、数量、金额和状态。"
+            : "这里展示你收藏过的作品，方便快速回到喜欢的单品。";
+
+        if (adminView && memberMode === "members") {
+          const usersSorted = [...memberState.users].sort((a, b) => Number(b.role === "admin") - Number(a.role === "admin"));
+          memberPanelContent.innerHTML = `
+            <div class="member-content-grid">
+              <table class="member-table">
+                <thead>
+                  <tr>
+                    <th>邮箱</th>
+                    <th>昵称</th>
+                    <th>角色</th>
+                    <th>收藏数</th>
+                    <th>购买次数</th>
+                    <th>累计金额</th>
+                    <th>注册时间</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${usersSorted
+                    .map(
+                      (userItem) => `
+                        <tr>
+                          <td>${userItem.email}</td>
+                          <td>${userItem.nickname || "-"}</td>
+                          <td><span class="role-pill ${userItem.role === "admin" ? "admin" : ""}">${userItem.role}</span></td>
+                          <td>${countFavoritesForUser(userItem.id)}</td>
+                          <td>${countOrdersForUser(userItem.id)}</td>
+                          <td>${formatMoney(amountOrdersForUser(userItem.id))}</td>
+                          <td>${formatDateTime(userItem.createdAt)}</td>
+                        </tr>
+                      `,
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
+          `;
+          return;
+        }
+
+        if (adminView && memberMode === "orders") {
+          const ordersSorted = [...memberState.orders].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+          memberPanelContent.innerHTML = `
+            <div class="member-card-list">
+              ${ordersSorted
+                .map((order) => {
+                  const owner = memberState.users.find((userItem) => userItem.id === order.userId);
+                  return `
+                    <article class="member-card">
+                      <div class="title-row">
+                        <div class="title">${order.productName}</div>
+                        <span class="role-pill">${order.status}</span>
+                      </div>
+                      <div class="sub">订单号：${order.id}</div>
+                      <div class="sub">用户：${owner?.email || "-"} · 数量：${order.quantity} · 金额：${formatMoney(order.amount)}</div>
+                      <div class="sub">时间：${formatDateTime(order.createdAt)}</div>
+                    </article>
+                  `;
+                })
+                .join("")}
+            </div>
+          `;
+          return;
+        }
+
+        if (!adminView && memberMode === "favorites") {
+          const favorites = favoriteIds
+            .map((productId) => getProductById(productId))
+            .filter(Boolean);
+          memberPanelContent.innerHTML = favorites.length
+            ? `
+                <div class="member-card-list">
+                  ${favorites
+                    .map(
+                      (product) => `
+                        <article class="member-card">
+                          <div class="title-row">
+                            <div class="title">${product.name}</div>
+                            <span class="role-pill">收藏</span>
+                          </div>
+                          <div class="sub">${product.short}</div>
+                          <div class="sub">类别：${product.category} · 尺寸：${product.size} · 价格：${product.price}</div>
+                        </article>
+                      `,
+                    )
+                    .join("")}
+                </div>
+              `
+            : `
+                <div class="admin-banner">当前还没有收藏记录。后续如果加入收藏按钮，这里会显示你喜欢过的作品。</div>
+              `;
+          return;
+        }
+
+        const ordersSorted = [...userOrders].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+        memberPanelContent.innerHTML = ordersSorted.length
+          ? `
+              <div class="member-card-list">
+                ${ordersSorted
+                  .map((order) => {
+                    const product = getProductById(order.productId);
+                    return `
+                      <article class="member-card">
+                        <div class="title-row">
+                          <div class="title">${order.productName}</div>
+                          <span class="role-pill">${order.status}</span>
+                        </div>
+                        <div class="sub">订单号：${order.id}</div>
+                        <div class="sub">数量：${order.quantity} · 金额：${formatMoney(order.amount)}</div>
+                        <div class="sub">时间：${formatDateTime(order.createdAt)}</div>
+                        ${product ? `<div class="sub">来自：${product.category} · ${product.size}</div>` : ""}
+                      </article>
+                    `;
+                  })
+                  .join("")}
+              </div>
+            `
+          : `
+              <div class="admin-banner">你还没有订单记录。下单成功后，这里会按时间顺序显示购买明细。</div>
+            `;
+      }
+
+      function openCheckout(productId) {
+        const product = getProductById(productId);
+        if (!product) {
+          return;
+        }
+        checkoutProduct = product;
+        checkoutTitle.textContent = `结算确认 · ${product.name}`;
+        const extra = shopExtras[product.id];
+        const currentUser = getCurrentUser();
+        checkoutSummary.innerHTML = `
+          <div class="checkout-item">
+            <div class="k">当前会员</div>
+            <div class="v">${currentUser?.nickname || currentUser?.email || "-"}</div>
+          </div>
+          <div class="checkout-item">
+            <div class="k">商品信息</div>
+            <div class="v">${product.name}</div>
+          </div>
+          <div class="checkout-item">
+            <div class="k">状态</div>
+            <div class="v">${extra.statusText} · ${product.price} · ${product.size}</div>
+          </div>
+        `;
+        checkoutQty.value = "1";
+        openModal(checkoutModal);
+      }
+
+      function closeCheckoutModal() {
+        closeModal(checkoutModal);
+      }
+
+      function handlePurchase(productId) {
+        const product = getProductById(productId);
+        if (!product) {
+          return;
+        }
+        const extra = shopExtras[productId];
+        if (extra.statusClass === "off") {
+          return;
+        }
+        if (!getCurrentUser()) {
+          openAuthModal("login", "购买前请先登录，登录后可以继续完成结算。");
+          return;
+        }
+        openCheckout(productId);
+      }
+
+      function handleAuthSubmit(event) {
+        event.preventDefault();
+        const email = authEmail.value.trim().toLowerCase();
+        const password = authPassword.value.trim();
+        const nickname = authNickname.value.trim() || "新会员";
+
+        if (!email || !password) {
+          authTip.textContent = "请先填写邮箱和密码。";
+          return;
+        }
+
+        if (authMode === "register") {
+          if (email === adminEmail) {
+            authTip.textContent = "这个邮箱已预置为管理员账号，请直接使用登录。";
+            return;
+          }
+          if (memberState.users.some((user) => user.email === email)) {
+            authTip.textContent = "这个邮箱已经注册过了，请直接登录。";
+            return;
+          }
+
+          const newUser = {
+            id: `user-${Date.now()}`,
+            email,
+            password,
+            nickname,
+            role: "user",
+            createdAt: formatDateTime(),
+            favorites: [],
+          };
+
+          memberState.users.push(newUser);
+          memberState.sessionUserId = newUser.id;
+          memberMode = "favorites";
+          saveMemberState();
+          refreshMemberState();
+          renderShop();
+          showAccountShell();
+          authTip.textContent = "注册成功，已自动登录。";
+          closeAuthModal();
+          return;
+        }
+
+        const user = memberState.users.find((member) => member.email === email && member.password === password);
+        if (!user) {
+          authTip.textContent = "邮箱或密码不正确，请重新输入。";
+          return;
+        }
+
+        if (user.email === adminEmail) {
+          user.role = "admin";
+        }
+
+        memberState.sessionUserId = user.id;
+        memberMode = user.email === adminEmail ? "members" : "favorites";
+        saveMemberState();
+        refreshMemberState();
+        renderShop();
+        showAccountShell();
+        authTip.textContent = "登录成功。";
+        closeAuthModal();
+      }
+
+      function handleOrderSubmit() {
+        const user = getCurrentUser();
+        if (!user || !checkoutProduct) {
+          return;
+        }
+
+        const quantity = Math.max(1, Number(checkoutQty.value || 1));
+        const amount = priceToNumber(checkoutProduct.price) * quantity;
+        const order = {
+          id: `order-${Date.now()}`,
+          userId: user.id,
+          productId: checkoutProduct.id,
+          productName: checkoutProduct.name,
+          quantity,
+          amount,
+          status: "已支付",
+          createdAt: formatDateTime(),
+        };
+
+        memberState.orders.push(order);
+        saveMemberState();
+        renderMemberBoard();
+        renderShop();
+        closeCheckoutModal();
+        alert("订单已提交并记录到本地会员数据中。");
+      }
+
+      function showHomeShell() {
+        currentShell = "home";
+        mainShell.hidden = false;
+        accountView.hidden = true;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        syncMemberButtons();
+      }
+
+      function showAccountShell() {
+        currentShell = "account";
+        mainShell.hidden = true;
+        accountView.hidden = false;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        syncMemberButtons();
+      }
+
+      function logoutMember() {
+        memberState.sessionUserId = null;
+        memberMode = "favorites";
+        saveMemberState();
+        syncMemberButtons();
+        renderMemberBoard();
+        renderShop();
+        showHomeShell();
+      }
+
+      function syncMemberButtons() {
+        const user = getCurrentUser();
+        if (!user) {
+          openAuthBtn.innerHTML = "<strong>会员登录 / 注册</strong><span>邮箱注册后即可购买，点击可切换账号</span>";
+        } else if (currentShell === "account") {
+          openAuthBtn.innerHTML = "<strong>退出登录</strong><span>离开会员中心并返回首页</span>";
+        } else {
+          openAuthBtn.innerHTML = "<strong>进入会员中心</strong><span>查看你的收藏与订单记录</span>";
+        }
+      }
+
+      function refreshMemberState() {
+        memberState = normalizeMemberState(memberState);
+        const user = getCurrentUser();
+        currentShell = user ? "account" : "home";
+        mainShell.hidden = Boolean(user);
+        accountView.hidden = !user;
+        syncMemberButtons();
+        renderTestAccounts();
+        renderMemberBoard();
+      }
+
+      authTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          setAuthMode(tab.dataset.authMode);
+        });
+      });
+
+      authForm.addEventListener("submit", handleAuthSubmit);
+      submitOrderBtn.addEventListener("click", handleOrderSubmit);
+
+      openAuthBtn.addEventListener("click", () => {
+        if (!getCurrentUser()) {
+          openAuthModal("login");
+          return;
+        }
+        if (currentShell === "account") {
+          logoutMember();
+          return;
+        }
+        showAccountShell();
+      });
+      backHomeBtn.addEventListener("click", showHomeShell);
+      viewShopBtn.addEventListener("click", () => {
+        closeModal(detailModal);
+        document.getElementById("shop-board").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      refreshMemberState();
 
       const setActiveTab = (targetId) => {
         tabButtons.forEach((btn) => {
@@ -2017,11 +3225,6 @@
         });
       });
 
-      viewShopBtn.addEventListener("click", () => {
-        closeModal(detailModal);
-        document.getElementById("shop-board").scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-
       openChat.addEventListener("click", () => openModal(chatModal));
 
       [detailModal, chatModal].forEach((modal) => {
@@ -2043,6 +3246,8 @@
         if (event.key === "Escape") {
           closeModal(detailModal);
           closeModal(chatModal);
+          closeModal(authModal);
+          closeModal(checkoutModal);
         }
       });
 
