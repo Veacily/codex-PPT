@@ -1590,11 +1590,19 @@
         margin-bottom: 14px;
       }
 
-      .member-board-badge {
+      .member-entry-floats {
         position: fixed;
         top: 20px;
         right: 20px;
         z-index: 40;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        justify-content: flex-end;
+      }
+
+      .member-entry-floats > button {
         display: inline-flex;
         align-items: center;
         padding: 10px 16px;
@@ -1609,18 +1617,122 @@
         backdrop-filter: blur(12px);
       }
 
-      .member-board-badge::before {
+      .member-board-badge::before,
+      .guide-board-badge::before {
         content: "◌";
         margin-right: 8px;
         color: var(--terracotta);
       }
 
+      .guide-board-badge::before {
+        content: "✿";
+      }
+
       @media (max-width: 760px) {
-        .member-board-badge {
+        .member-entry-floats {
           top: 12px;
           right: 12px;
+          gap: 8px;
+        }
+
+        .member-entry-floats .button {
           padding: 8px 12px;
           font-size: 13px;
+        }
+      }
+
+      .guide-modal {
+        max-width: 980px;
+      }
+
+      .quick-guide-modal {
+        max-width: 640px;
+      }
+
+      .quick-guide-modal .modal-body {
+        display: grid;
+        gap: 16px;
+      }
+
+      .quick-guide-copy {
+        margin: 0;
+        color: var(--text);
+        line-height: 1.85;
+        font-size: 16px;
+      }
+
+      .quick-guide-copy strong {
+        color: var(--ink);
+      }
+
+      .guide-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .guide-card,
+      .guide-section {
+        border: 1px solid rgba(229, 216, 208, 0.96);
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.9);
+        padding: 16px 18px;
+      }
+
+      .guide-card h4,
+      .guide-section h4 {
+        margin: 0 0 8px;
+        font-size: 16px;
+      }
+
+      .guide-card p,
+      .guide-faq p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .guide-section {
+        margin-top: 14px;
+      }
+
+      .guide-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .guide-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(244, 204, 140, 0.18);
+        color: var(--ink);
+        border: 1px solid rgba(244, 204, 140, 0.35);
+        font-size: 13px;
+      }
+
+      .guide-faq {
+        display: grid;
+        gap: 10px;
+      }
+
+      .guide-faq strong {
+        color: var(--ink);
+      }
+
+      .guide-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 16px;
+        flex-wrap: wrap;
+      }
+
+      @media (max-width: 760px) {
+        .guide-grid {
+          grid-template-columns: 1fr;
         }
       }
 
@@ -2084,10 +2196,6 @@
           <div class="board-headline">
             <div class="board-identity">
               <div class="board-kicker">作品展示区</div>
-              <div class="board-title">
-                <h2>作品集以“绒花 / 捏捏”两类并排展开</h2>
-                <p>这里展示所有作品，强调类别、尺寸和一句话说明，适合先浏览后点开详情。</p>
-              </div>
             </div>
             <div class="tabs" role="tablist" aria-label="作品分类切换">
               <button class="active" data-work-tag="works-flower" type="button">绒花作品展示</button>
@@ -2116,10 +2224,6 @@
           <div class="board-headline">
             <div class="board-identity">
               <div class="board-kicker">成交橱窗</div>
-              <div class="board-title">
-                <h2>现货、预售和售罄状态统一呈现</h2>
-                <p>这一区块更像一个小店铺：展示成交数量、用户评价、价格、尺寸和购买动作。</p>
-              </div>
             </div>
           </div>
 
@@ -2140,7 +2244,10 @@
       </section>
     </main>
 
-    <button class="member-board-badge" id="openAuth" type="button">会员登录 / 注册</button>
+    <div class="member-entry-floats" aria-label="会员与说明入口">
+      <button class="guide-board-badge" id="openGuide" type="button">使用说明</button>
+      <button class="member-board-badge" id="openAuth" type="button">会员登录 / 注册</button>
+    </div>
 
     <section class="account-shell" id="account-view" hidden>
       <div class="account-shell-inner">
@@ -2255,7 +2362,7 @@
                   <label for="authNickname">昵称（注册时填写）</label>
                   <input id="authNickname" type="text" placeholder="例如：花花" autocomplete="nickname" />
                 </div>
-                <p class="auth-tip" id="authTip">登录后即可继续购买；管理员邮箱已预置为后台入口。</p>
+                <p class="auth-tip" id="authTip">登录后即可继续购买。</p>
                 <button class="button primary" type="submit" id="authSubmitBtn">登录</button>
               </form>
             </div>
@@ -2265,6 +2372,79 @@
               <div class="test-accounts" id="testAccounts"></div>
               <p class="member-note" style="margin-top:10px;">管理员邮箱固定为 <strong>583762112@qq.com</strong>，登录后会自动识别为 <span class="role-pill admin">admin</span>。</p>
             </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="guideModal" aria-hidden="true">
+      <section class="modal guide-modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+        <div class="modal-header">
+          <h3 id="guideTitle">网站使用说明</h3>
+          <button class="close-btn" data-close="guideModal" aria-label="关闭">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="guide-grid">
+            <article class="guide-card">
+              <h4>这是什么网站</h4>
+              <p>这是一个手作作品展示页，主要展示绒花作品和捏捏作品，也会同步展示正在出售或预售中的商品。</p>
+            </article>
+            <article class="guide-card">
+              <h4>你可以怎么用</h4>
+              <p>你可以先浏览首页作品，再进入商品橱窗查看可购买内容；点开作品详情后，可以了解价格、尺寸、材料和简单说明。</p>
+            </article>
+            <article class="guide-card">
+              <h4>购买前要做什么</h4>
+              <p>如果你想下单，请先登录会员。登录后就能继续购买，并在会员中心查看自己的收藏和订单记录。</p>
+            </article>
+            <article class="guide-card">
+              <h4>怎么联系我</h4>
+              <p>如果有定制、合作、咨询或其他问题，可以通过右下角的联系入口、微信二维码或私信方式联系我。</p>
+            </article>
+          </div>
+
+          <section class="guide-section">
+            <h4>商品状态说明</h4>
+            <div class="guide-pills">
+              <span class="guide-pill">现货：可直接购买</span>
+              <span class="guide-pill">预售：可提前查看和预约</span>
+              <span class="guide-pill">售罄：当前不可购买</span>
+            </div>
+          </section>
+
+          <section class="guide-section">
+            <h4>常见问题</h4>
+            <div class="guide-faq">
+              <p><strong>游客可以浏览吗？</strong> 可以，浏览作品和商品信息不需要登录。</p>
+              <p><strong>为什么购买前要登录？</strong> 这样可以保存订单记录，方便你后续查看。</p>
+              <p><strong>我只想看看作品可以吗？</strong> 可以，直接浏览即可。</p>
+            </div>
+          </section>
+
+          <div class="guide-actions">
+            <button class="button secondary" data-close="guideModal" type="button">继续浏览</button>
+            <button class="button primary" id="guideOpenAuthBtn" type="button">会员登录 / 注册</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="quickGuideModal" aria-hidden="true">
+      <section class="modal quick-guide-modal" role="dialog" aria-modal="true" aria-labelledby="quickGuideTitle">
+        <div class="modal-header">
+          <h3 id="quickGuideTitle">新访客提示</h3>
+          <button class="close-btn" data-close="quickGuideModal" aria-label="关闭">×</button>
+        </div>
+        <div class="modal-body">
+          <p class="quick-guide-copy">
+            欢迎来到我的手作作品展示页。<br /><br />
+            如果你是第一次进入，可以先查看使用说明，了解作品展示、商品橱窗和会员登录的使用方式。<br /><br />
+            想要购买或查看订单时，请先登录会员。<br /><br />
+            欢迎选购喔！
+          </p>
+          <div class="guide-actions">
+            <button class="button secondary" data-close="quickGuideModal" type="button">取消</button>
+            <button class="button primary" id="quickGuideDetailBtn" type="button">查看详细说明</button>
           </div>
         </div>
       </section>
@@ -2379,6 +2559,8 @@
       const mainShell = document.querySelector("main.shell");
       const accountView = document.getElementById("account-view");
       const backHomeBtn = document.getElementById("backHomeBtn");
+      const quickGuideModal = document.getElementById("quickGuideModal");
+      const guideModal = document.getElementById("guideModal");
       const tabButtons = document.querySelectorAll(".tabs button");
       const workTags = document.querySelectorAll("[data-work-tag]");
       const openChat = document.getElementById("openChat");
@@ -2388,7 +2570,10 @@
       const adminEmail = "583762112@qq.com";
       const authModal = document.getElementById("authModal");
       const checkoutModal = document.getElementById("checkoutModal");
+      const openGuideBtn = document.getElementById("openGuide");
       const openAuthBtn = document.getElementById("openAuth");
+      const quickGuideDetailBtn = document.getElementById("quickGuideDetailBtn");
+      const guideOpenAuthBtn = document.getElementById("guideOpenAuthBtn");
       const authTitle = document.getElementById("authTitle");
       const authTip = document.getElementById("authTip");
       const authForm = document.getElementById("authForm");
@@ -2694,13 +2879,29 @@
 
       function openAuthModal(mode = "login", message = "") {
         setAuthMode(mode);
-        authTip.textContent = message || (authMode === "register" ? "注册后默认成为普通会员，购买时会自动识别登录状态。" : "登录后即可继续购买；管理员邮箱已预置为后台入口。");
+        authTip.textContent = message || "登录后即可继续购买。";
         openModal(authModal);
         setTimeout(() => authEmail.focus(), 50);
       }
 
       function closeAuthModal() {
         closeModal(authModal);
+      }
+
+      function openGuideModal() {
+        openModal(guideModal);
+      }
+
+      function closeGuideModal() {
+        closeModal(guideModal);
+      }
+
+      function openQuickGuideModal() {
+        openModal(quickGuideModal);
+      }
+
+      function closeQuickGuideModal() {
+        closeModal(quickGuideModal);
       }
 
       function renderTestAccounts() {
@@ -3135,11 +3336,11 @@
       function syncMemberButtons() {
         const user = getCurrentUser();
         if (!user) {
-          openAuthBtn.innerHTML = "<strong>会员登录 / 注册</strong><span>邮箱注册后即可购买，点击可切换账号</span>";
+          openAuthBtn.textContent = "会员登录 / 注册";
         } else if (currentShell === "account") {
-          openAuthBtn.innerHTML = "<strong>退出登录</strong><span>离开会员中心并返回首页</span>";
+          openAuthBtn.textContent = "退出登录";
         } else {
-          openAuthBtn.innerHTML = "<strong>进入会员中心</strong><span>查看你的收藏与订单记录</span>";
+          openAuthBtn.textContent = "进入会员中心";
         }
       }
 
@@ -3226,8 +3427,17 @@
       });
 
       openChat.addEventListener("click", () => openModal(chatModal));
+      openGuideBtn.addEventListener("click", openGuideModal);
+      quickGuideDetailBtn.addEventListener("click", () => {
+        closeQuickGuideModal();
+        openGuideModal();
+      });
+      guideOpenAuthBtn.addEventListener("click", () => {
+        closeGuideModal();
+        openAuthModal("login", "登录后即可继续购买。");
+      });
 
-      [detailModal, chatModal].forEach((modal) => {
+      [detailModal, chatModal, guideModal, quickGuideModal].forEach((modal) => {
         modal.addEventListener("click", (event) => {
           if (event.target === modal) {
             closeModal(modal);
@@ -3247,9 +3457,17 @@
           closeModal(detailModal);
           closeModal(chatModal);
           closeModal(authModal);
+          closeModal(guideModal);
+          closeModal(quickGuideModal);
           closeModal(checkoutModal);
         }
       });
+
+      setTimeout(() => {
+        if (!quickGuideModal.classList.contains("open")) {
+          openQuickGuideModal();
+        }
+      }, 180);
 
       dealCount.textContent = works.reduce((sum, item) => sum + item.deal, 0);
       reviewScore.textContent = "4.9";
