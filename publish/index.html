@@ -426,6 +426,46 @@
         padding: 28px;
       }
 
+      .promo-ribbon {
+        position: absolute;
+        top: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 3;
+        appearance: none;
+        border: 1px solid rgba(229, 216, 208, 0.96);
+        border-radius: 999px;
+        padding: 10px 18px;
+        min-width: min(420px, calc(100% - 40px));
+        background: linear-gradient(135deg, rgba(255, 252, 248, 0.96), rgba(248, 236, 208, 0.96));
+        box-shadow: 0 14px 30px rgba(111, 80, 98, 0.1);
+        color: var(--text);
+        cursor: pointer;
+        overflow: hidden;
+      }
+
+      .promo-ribbon__track {
+        display: inline-flex;
+        align-items: center;
+        gap: 42px;
+        white-space: nowrap;
+        animation: promo-marquee 10s linear infinite;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+
+      .promo-ribbon__track span {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .promo-ribbon__track span::before {
+        content: "✿";
+        color: var(--terracotta);
+        font-size: 14px;
+      }
+
       .hero::before {
         content: "";
         position: absolute;
@@ -460,6 +500,7 @@
         grid-template-columns: 1.12fr 0.88fr;
         gap: 20px;
         align-items: stretch;
+        margin-top: 58px;
       }
 
       .hero-copy,
@@ -604,6 +645,16 @@
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 10px;
+      }
+
+      @keyframes promo-marquee {
+        from {
+          transform: translateX(0);
+        }
+
+        to {
+          transform: translateX(-50%);
+        }
       }
 
       .mini-stat {
@@ -1590,6 +1641,20 @@
         margin-bottom: 14px;
       }
 
+      .member-board-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-left: auto;
+        flex-wrap: wrap;
+      }
+
+      .account-role-badge {
+        white-space: nowrap;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
       .member-entry-floats {
         position: fixed;
         top: 20px;
@@ -1659,6 +1724,32 @@
         color: var(--text);
         line-height: 1.85;
         font-size: 16px;
+      }
+
+      .quick-guide-actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .quick-guide-optout {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.4;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .quick-guide-optout input {
+        width: 16px;
+        height: 16px;
+        accent-color: var(--accent);
+        flex: 0 0 auto;
       }
 
       .quick-guide-copy strong {
@@ -1865,7 +1956,7 @@
 
       .auth-grid {
         display: grid;
-        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        grid-template-columns: minmax(0, 1fr);
         gap: 16px;
       }
 
@@ -1909,6 +2000,28 @@
         gap: 8px;
       }
 
+      .field.inline {
+        display: flex;
+        align-items: end;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .field.inline > .field-main {
+        flex: 1 1 220px;
+        min-width: 0;
+      }
+
+      .field.inline .button {
+        flex: 0 0 auto;
+        min-height: 42px;
+        padding-inline: 14px;
+      }
+
+      .field.inline .field-note {
+        flex-basis: 100%;
+      }
+
       .field label {
         font-size: 13px;
         color: var(--muted);
@@ -1928,6 +2041,24 @@
       .field input:focus {
         border-color: rgba(180, 95, 58, 0.38);
         box-shadow: 0 0 0 4px rgba(244, 204, 140, 0.18);
+      }
+
+      .field-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .field-head label {
+        flex: 1 1 auto;
+      }
+
+      .button.tiny {
+        min-height: 38px;
+        padding: 8px 12px;
+        border-radius: 14px;
+        font-size: 0.92rem;
       }
 
       .auth-tip {
@@ -2000,6 +2131,142 @@
       .checkout-item .v {
         margin-top: 6px;
         font-weight: 700;
+      }
+
+      .coupon-box {
+        border: 1px solid rgba(229, 216, 208, 0.96);
+        border-radius: 18px;
+        background: linear-gradient(180deg, rgba(255, 250, 242, 0.96), rgba(255, 244, 236, 0.9));
+        padding: 12px 14px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .coupon-box-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .coupon-box-title {
+        font-weight: 700;
+      }
+
+      .coupon-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border-radius: 999px;
+        border: 1px solid rgba(229, 216, 208, 0.96);
+        background: rgba(255, 255, 255, 0.9);
+        color: var(--muted);
+        font-size: 12px;
+        padding: 6px 10px;
+        white-space: nowrap;
+      }
+
+      .coupon-toggle {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        color: var(--text);
+      }
+
+      .coupon-toggle input {
+        width: 16px;
+        height: 16px;
+        accent-color: var(--accent);
+        flex: 0 0 auto;
+      }
+
+      .coupon-toggle.is-disabled {
+        opacity: 0.72;
+      }
+
+      .payment-modal {
+        max-width: 860px;
+      }
+
+      .payment-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: 18px;
+      }
+
+      .payment-card,
+      .payment-info-card {
+        border: 1px solid rgba(229, 216, 208, 0.96);
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.92);
+        padding: 16px;
+      }
+
+      .payment-card {
+        display: grid;
+        gap: 14px;
+        align-content: start;
+      }
+
+      .payment-card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .payment-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        background: linear-gradient(135deg, rgba(240, 187, 123, 0.28), rgba(238, 162, 109, 0.38));
+        color: var(--text);
+        font-size: 12px;
+        font-weight: 700;
+        padding: 7px 12px;
+      }
+
+      .payment-amount {
+        font-size: 1.45rem;
+        color: var(--terracotta);
+      }
+
+      .payment-qr-wrap {
+        display: flex;
+        justify-content: center;
+      }
+
+      .payment-qr {
+        width: 180px;
+        height: 180px;
+        border-width: 12px;
+      }
+
+      .payment-info-card {
+        display: grid;
+        gap: 14px;
+        align-content: start;
+      }
+
+      .payment-order {
+        display: grid;
+        gap: 8px;
+        border: 1px solid rgba(229, 216, 208, 0.96);
+        border-radius: 18px;
+        background: rgba(255, 250, 244, 0.9);
+        padding: 12px 14px;
+      }
+
+      .payment-order-label {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .payment-order code {
+        font-size: 14px;
+        word-break: break-all;
       }
 
       .hidden {
@@ -2122,6 +2389,13 @@
     <main class="shell">
       <section class="hero reveal">
         <div class="page-frame page-frame--hero" aria-hidden="true"></div>
+        <button class="promo-ribbon" id="openNewUserOffer" type="button" aria-label="新人优惠">
+          <span class="promo-ribbon__track" aria-hidden="true">
+            <span>新人 1 元购优惠券</span>
+            <span>新人 1 元购优惠券</span>
+            <span>新人 1 元购优惠券</span>
+          </span>
+        </button>
         <div class="hero-grid">
           <div class="hero-copy">
             <div class="eyebrow">作品展示 / 商品橱窗 / 私信联系</div>
@@ -2150,21 +2424,6 @@
                 <strong>商品橱窗</strong>
                 <span>直接看现货、预售、成交与评价信息。</span>
               </button>
-            </div>
-
-            <div class="hero-meta">
-              <div class="mini-stat">
-                <div class="k">作品类型</div>
-                <div class="v">双主题</div>
-              </div>
-              <div class="mini-stat">
-                <div class="k">展示逻辑</div>
-                <div class="v">先作品，后成交</div>
-              </div>
-              <div class="mini-stat">
-                <div class="k">页面重点</div>
-                <div class="v">看见作品，也看见人</div>
-              </div>
             </div>
           </div>
 
@@ -2252,17 +2511,21 @@
     <section class="account-shell" id="account-view" hidden>
       <div class="account-shell-inner">
         <div class="member-board-head">
-          <div class="board-identity">
-            <div class="board-title">
-              <h2>会员登录后，才能查看个人与后台信息</h2>
-              <p>普通会员登录后只能看到自己的收藏和订单；管理员登录后才会看到会员列表、购买次数、累计金额和订单明细。</p>
-            </div>
+          <div class="board-identity" aria-hidden="true"></div>
+          <div class="member-board-actions">
+            <div class="board-kicker account-role-badge" id="accountRoleBadge">会员后台</div>
+            <button class="button secondary" id="backHomeBtn" type="button">返回首页</button>
           </div>
-          <button class="button secondary" id="backHomeBtn" type="button">返回首页</button>
         </div>
 
         <div class="member-summary" id="memberSummary"></div>
         <div class="member-switches" id="memberSwitches"></div>
+
+        <div class="member-panel member-panel--full" id="adminTestPanel" hidden>
+          <p class="member-note" style="margin-bottom:12px;">这组账号只在管理员后台显示，可用于快速核对会员、订单和登录流程。</p>
+          <div class="test-accounts" id="testAccounts"></div>
+          <p class="member-note" style="margin-top:10px;">管理员邮箱固定为 <strong>583762112@qq.com</strong>，登录后会自动识别为 <span class="role-pill admin">admin</span>。</p>
+        </div>
 
         <div class="member-panel member-panel--full">
           <h3 id="memberPanelTitle">-</h3>
@@ -2354,6 +2617,16 @@
                   <label for="authEmail">邮箱</label>
                   <input id="authEmail" type="email" placeholder="name@example.com" autocomplete="email" required />
                 </div>
+                <div class="field inline hidden" id="authCodeField">
+                  <div class="field-main">
+                    <div class="field-head">
+                      <label for="authCode">邮箱验证码</label>
+                      <button class="button secondary tiny" id="sendVerifyCodeBtn" type="button">发送验证码</button>
+                    </div>
+                    <input id="authCode" type="text" inputmode="numeric" maxlength="6" placeholder="请输入 6 位验证码" autocomplete="one-time-code" />
+                  </div>
+                  <p class="auth-tip field-note" id="authCodeHint">请先点击发送验证码，随后输入 6 位数字完成注册。</p>
+                </div>
                 <div class="field">
                   <label for="authPassword">密码</label>
                   <input id="authPassword" type="password" placeholder="请输入密码" autocomplete="current-password" required />
@@ -2366,16 +2639,69 @@
                 <button class="button primary" type="submit" id="authSubmitBtn">登录</button>
               </form>
             </div>
-            <div class="auth-panel">
-              <h4 style="margin:0 0 8px;">测试账号</h4>
-              <p class="auth-tip">下面这些账号用于测试会员、管理员和购买流程。你可以直接点“填充表单”快速登录。</p>
-              <div class="test-accounts" id="testAccounts"></div>
-              <p class="member-note" style="margin-top:10px;">管理员邮箱固定为 <strong>583762112@qq.com</strong>，登录后会自动识别为 <span class="role-pill admin">admin</span>。</p>
-            </div>
           </div>
         </div>
       </section>
     </div>
+
+    <div class="modal-backdrop" id="welcomeCouponModal" aria-hidden="true">
+      <section class="modal small" role="dialog" aria-modal="true" aria-labelledby="welcomeCouponTitle">
+        <div class="modal-header">
+          <h3 id="welcomeCouponTitle">新人 1 元购优惠券</h3>
+          <button class="close-btn" data-close="welcomeCouponModal" aria-label="关闭">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="admin-banner">
+            购买这张券只需 1 元，下次商品结算时可抵扣 10 元。仅限新账号购买一次。
+          </div>
+          <div class="coupon-box" style="margin-top:12px;">
+            <div class="coupon-box-head">
+              <div class="coupon-box-title">优惠券价格 1 元</div>
+              <div class="coupon-chip">抵扣金额 10 元</div>
+            </div>
+            <p class="member-note" id="welcomeCouponNote">请先完成邮箱验证码注册并登录，随后购买后即可在商品结算时使用一次。</p>
+          </div>
+          <button class="button primary" id="buyWelcomeCouponBtn" type="button" style="margin-top:12px;">1 元购买并领取</button>
+          <button class="button primary" id="welcomeCouponGotItBtn" type="button" style="margin-top:12px;">我知道了</button>
+        </div>
+      </section>
+    </div>
+    <div class="modal-backdrop" id="paymentModal" aria-hidden="true">
+      <section class="modal payment-modal" role="dialog" aria-modal="true" aria-labelledby="paymentTitle">
+        <div class="modal-header">
+          <h3 id="paymentTitle">支付确认</h3>
+          <button class="close-btn" data-close="paymentModal" aria-label="关闭">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="payment-layout">
+            <section class="payment-card">
+              <div class="payment-card-head">
+                <span class="payment-badge" id="paymentPurpose">待支付订单</span>
+                <strong class="payment-amount" id="paymentAmount">¥0</strong>
+              </div>
+              <div class="payment-qr-wrap">
+                <div class="qr-code payment-qr" id="paymentQrCode" aria-label="支付二维码"></div>
+              </div>
+              <p class="member-note" id="paymentQrHint">请扫码完成支付，支付成功后再点击“我已完成支付”。</p>
+            </section>
+            <section class="payment-info-card">
+              <div class="admin-banner" id="paymentDescription">这里会显示支付说明、订单编号与当前待支付的金额。</div>
+              <div class="payment-order">
+                <div class="payment-order-label">订单编号</div>
+                <code id="paymentOrderNo"></code>
+              </div>
+              <div class="payment-order">
+                <div class="payment-order-label">支付说明</div>
+                <p id="paymentNote">请通过二维码完成订单付款，支付后返回继续领取优惠券或记录订单。</p>
+              </div>
+              <button class="button primary" id="paymentConfirmBtn" type="button">我已完成支付</button>
+              <button class="button secondary" id="paymentCancelBtn" type="button" style="margin-top:12px;">暂不支付</button>
+            </section>
+          </div>
+        </div>
+      </section>
+    </div>
+
 
     <div class="modal-backdrop" id="guideModal" aria-hidden="true">
       <section class="modal guide-modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
@@ -2430,19 +2756,22 @@
     </div>
 
     <div class="modal-backdrop" id="quickGuideModal" aria-hidden="true">
-      <section class="modal quick-guide-modal" role="dialog" aria-modal="true" aria-labelledby="quickGuideTitle">
+      <section class="modal quick-guide-modal" role="dialog" aria-modal="true" aria-labelledby="quickGuideBody">
         <div class="modal-header">
-          <h3 id="quickGuideTitle">新访客提示</h3>
           <button class="close-btn" data-close="quickGuideModal" aria-label="关闭">×</button>
         </div>
         <div class="modal-body">
-          <p class="quick-guide-copy">
+          <p class="quick-guide-copy" id="quickGuideBody">
             欢迎来到我的手作作品展示页。<br /><br />
             如果你是第一次进入，可以先查看使用说明，了解作品展示、商品橱窗和会员登录的使用方式。<br /><br />
             想要购买或查看订单时，请先登录会员。<br /><br />
             欢迎选购喔！
           </p>
-          <div class="guide-actions">
+          <div class="quick-guide-actions">
+            <label class="quick-guide-optout" for="quickGuideDontShow">
+              <input id="quickGuideDontShow" type="checkbox" />
+              <span>下次不再提示</span>
+            </label>
             <button class="button secondary" data-close="quickGuideModal" type="button">取消</button>
             <button class="button primary" id="quickGuideDetailBtn" type="button">查看详细说明</button>
           </div>
@@ -2461,6 +2790,18 @@
           <div class="field">
             <label for="checkoutQty">数量</label>
             <input id="checkoutQty" type="number" min="1" value="1" />
+          </div>
+          <div class="coupon-box" id="checkoutCouponBox">
+            <div class="coupon-box-head">
+              <div class="coupon-box-title">新人 1 元购优惠券</div>
+              <div class="coupon-chip" id="checkoutCouponStatusChip">尚未购买</div>
+            </div>
+            <label class="coupon-toggle" id="checkoutCouponUseRow" for="checkoutCouponUse">
+              <input id="checkoutCouponUse" type="checkbox" />
+              <span id="checkoutCouponLabel">使用新人 1 元购优惠券，结算可抵扣 10 元</span>
+            </label>
+            <p class="member-note" id="checkoutCouponNote">请先通过上方入口购买券，再回到这里进行商品结算抵扣。</p>
+            <button class="button secondary tiny" id="openCouponPurchaseFromCheckout" type="button">去购买优惠券</button>
           </div>
           <p class="member-note">这是测试版结算窗口，提交后会记录到本地会员订单中，方便你查看会员购买次数和金额。</p>
           <button class="button primary" id="submitOrderBtn" type="button">提交订单</button>
@@ -2561,6 +2902,7 @@
       const backHomeBtn = document.getElementById("backHomeBtn");
       const quickGuideModal = document.getElementById("quickGuideModal");
       const guideModal = document.getElementById("guideModal");
+      const quickGuideDontShow = document.getElementById("quickGuideDontShow");
       const tabButtons = document.querySelectorAll(".tabs button");
       const workTags = document.querySelectorAll("[data-work-tag]");
       const openChat = document.getElementById("openChat");
@@ -2574,10 +2916,15 @@
       const openAuthBtn = document.getElementById("openAuth");
       const quickGuideDetailBtn = document.getElementById("quickGuideDetailBtn");
       const guideOpenAuthBtn = document.getElementById("guideOpenAuthBtn");
+      const openNewUserOfferBtn = document.getElementById("openNewUserOffer");
       const authTitle = document.getElementById("authTitle");
       const authTip = document.getElementById("authTip");
       const authForm = document.getElementById("authForm");
       const authEmail = document.getElementById("authEmail");
+      const authCodeField = document.getElementById("authCodeField");
+      const authCode = document.getElementById("authCode");
+      const sendVerifyCodeBtn = document.getElementById("sendVerifyCodeBtn");
+      const authCodeHint = document.getElementById("authCodeHint");
       const authPassword = document.getElementById("authPassword");
       const authNicknameField = document.getElementById("authNicknameField");
       const authNickname = document.getElementById("authNickname");
@@ -2586,18 +2933,52 @@
       const testAccounts = document.getElementById("testAccounts");
       const memberSummary = document.getElementById("memberSummary");
       const memberSwitches = document.getElementById("memberSwitches");
+      const adminTestPanel = document.getElementById("adminTestPanel");
+      const accountRoleBadge = document.getElementById("accountRoleBadge");
       const memberPanelTitle = document.getElementById("memberPanelTitle");
       const memberPanelDesc = document.getElementById("memberPanelDesc");
       const memberPanelContent = document.getElementById("memberPanelContent");
       const checkoutTitle = document.getElementById("checkoutTitle");
       const checkoutSummary = document.getElementById("checkoutSummary");
       const checkoutQty = document.getElementById("checkoutQty");
+      const checkoutCouponBox = document.getElementById("checkoutCouponBox");
+      const checkoutCouponUse = document.getElementById("checkoutCouponUse");
+      const checkoutCouponUseRow = document.getElementById("checkoutCouponUseRow");
+      const checkoutCouponLabel = document.getElementById("checkoutCouponLabel");
+      const checkoutCouponNote = document.getElementById("checkoutCouponNote");
+      const checkoutCouponStatusChip = document.getElementById("checkoutCouponStatusChip");
+      const openCouponPurchaseFromCheckout = document.getElementById("openCouponPurchaseFromCheckout");
       const submitOrderBtn = document.getElementById("submitOrderBtn");
+      const welcomeCouponModal = document.getElementById("welcomeCouponModal");
+      const welcomeCouponGotItBtn = document.getElementById("welcomeCouponGotItBtn");
+      const buyWelcomeCouponBtn = document.getElementById("buyWelcomeCouponBtn");
+      const welcomeCouponNote = document.getElementById("welcomeCouponNote");
+      const paymentModal = document.getElementById("paymentModal");
+      const paymentTitle = document.getElementById("paymentTitle");
+      const paymentPurpose = document.getElementById("paymentPurpose");
+      const paymentAmount = document.getElementById("paymentAmount");
+      const paymentQrHint = document.getElementById("paymentQrHint");
+      const paymentDescription = document.getElementById("paymentDescription");
+      const paymentOrderNo = document.getElementById("paymentOrderNo");
+      const paymentNote = document.getElementById("paymentNote");
+      const paymentConfirmBtn = document.getElementById("paymentConfirmBtn");
+      const paymentCancelBtn = document.getElementById("paymentCancelBtn");
+      if (submitOrderBtn) {
+        submitOrderBtn.textContent = "去支付";
+      }
+      const couponConfig = {
+        purchasePrice: 1,
+        discountValue: 10,
+      };
+      const verificationStorageKey = "jiashaoyuni-email-codes-v1";
+      const quickGuideStorageKey = "jiashaoyuni-quick-guide-hidden-v1";
       let memberState = loadMemberState();
       let authMode = "login";
       let memberMode = "favorites";
       let currentShell = "home";
       let checkoutProduct = null;
+      let pendingVerificationCode = null;
+      let pendingPayment = null;
 
       const openModal = (modalEl) => {
         modalEl.classList.add("open");
@@ -2669,7 +3050,14 @@
                   </div>
                   <div class="info">${item.price} · ${item.size} · ${item.category}</div>
                   <div class="action-row">
-                    <button class="button ${extra.statusClass === "off" ? "disabled" : "primary"}" ${extra.statusClass === "off" ? "disabled" : ""} data-buy="${item.id}" type="button">${getPurchaseButtonLabel(item)}</button>
+                    ${extra.statusClass === "good"
+                      ? `
+                        <button class="button secondary" data-add-cart="${item.id}" type="button">加入购物车</button>
+                        <button class="button primary" data-buy="${item.id}" type="button">直接结算</button>
+                      `
+                      : `
+                        <button class="button ${extra.statusClass === "off" ? "disabled" : "primary"}" ${extra.statusClass === "off" ? "disabled" : ""} data-buy="${item.id}" type="button">${getPurchaseButtonLabel(item)}</button>
+                      `}
                     <button class="button secondary" data-focus-detail="${item.id}">查看详情</button>
                   </div>
                 </div>
@@ -2691,6 +3079,13 @@
             handlePurchase(btn.dataset.buy);
           });
         });
+
+        shopList.querySelectorAll("[data-add-cart]").forEach((btn) => {
+          btn.addEventListener("click", (event) => {
+            event.stopPropagation();
+            handleAddToCart(btn.dataset.addCart);
+          });
+        });
       };
 
       function createSeedState() {
@@ -2703,7 +3098,10 @@
               nickname: "加勺芋泥",
               role: "admin",
               createdAt: "2026-07-08 10:00",
+              emailVerified: true,
               favorites: [],
+              welcomeCoupon: null,
+              cartItems: [],
             },
             {
               id: "user-demo-1",
@@ -2712,7 +3110,10 @@
               nickname: "花花",
               role: "user",
               createdAt: "2026-07-08 10:01",
+              emailVerified: true,
               favorites: ["w1", "w3"],
+              welcomeCoupon: null,
+              cartItems: [],
             },
             {
               id: "user-demo-2",
@@ -2721,7 +3122,10 @@
               nickname: "小桃",
               role: "user",
               createdAt: "2026-07-08 10:02",
+              emailVerified: true,
               favorites: ["w2"],
+              welcomeCoupon: null,
+              cartItems: [],
             },
             {
               id: "user-demo-3",
@@ -2730,7 +3134,10 @@
               nickname: "云云",
               role: "user",
               createdAt: "2026-07-08 10:03",
+              emailVerified: true,
               favorites: ["w4", "w1"],
+              welcomeCoupon: null,
+              cartItems: [],
             },
           ],
           orders: [
@@ -2776,7 +3183,10 @@
         const users = safeUsers.map((user) => ({
           ...user,
           role: user.email === adminEmail ? "admin" : user.role || "user",
+          emailVerified: user.emailVerified ?? true,
           favorites: Array.isArray(user.favorites) ? user.favorites : [],
+          cartItems: Array.isArray(user.cartItems) ? user.cartItems : [],
+          welcomeCoupon: normalizeWelcomeCoupon(user.welcomeCoupon),
         }));
 
         if (!users.some((user) => user.email === adminEmail)) {
@@ -2856,6 +3266,189 @@
         return Number.isFinite(numeric) ? numeric : 0;
       }
 
+      function loadVerificationMap() {
+        try {
+          return JSON.parse(localStorage.getItem(verificationStorageKey) || "{}");
+        } catch {
+          return {};
+        }
+      }
+
+      function saveVerificationMap(map) {
+        localStorage.setItem(verificationStorageKey, JSON.stringify(map));
+      }
+
+      function generateVerifyCode() {
+        return String(Math.floor(100000 + Math.random() * 900000));
+      }
+
+      function getVerificationRecord(email) {
+        const map = loadVerificationMap();
+        const record = map[email];
+        if (!record) {
+          return null;
+        }
+        if (Number(record.expiresAt || 0) < Date.now()) {
+          delete map[email];
+          saveVerificationMap(map);
+          return null;
+        }
+        return record;
+      }
+
+      function sendVerificationCode(email) {
+        const trimmedEmail = String(email || "").trim().toLowerCase();
+        if (!trimmedEmail) {
+          return { ok: false, message: "请先填写邮箱，再发送验证码。" };
+        }
+        const code = generateVerifyCode();
+        const record = {
+          code,
+          sentAt: Date.now(),
+          expiresAt: Date.now() + 10 * 60 * 1000,
+        };
+        const map = loadVerificationMap();
+        map[trimmedEmail] = record;
+        saveVerificationMap(map);
+        pendingVerificationCode = code;
+        return { ok: true, code };
+      }
+
+      function isCouponPurchased(user) {
+        return Boolean(getWelcomeCoupon(user));
+      }
+
+      function getOrderCountForUser(userId) {
+        return memberState.orders.filter((order) => order.userId === userId).length;
+      }
+
+      function isNewUserOfferEligible(user) {
+        return Boolean(user && !isAdmin(user) && getOrderCountForUser(user.id) === 0 && !isCouponPurchased(user));
+      }
+
+      function createWelcomeCoupon(purchasedAt = Date.now()) {
+        return {
+          purchasedAt,
+          price: couponConfig.purchasePrice,
+          value: couponConfig.discountValue,
+          usedAt: null,
+          announcedAt: purchasedAt,
+        };
+      }
+
+      function normalizeWelcomeCoupon(coupon) {
+        if (!coupon) {
+          return null;
+        }
+        return {
+          purchasedAt: Number(coupon.purchasedAt ?? coupon.issuedAt ?? Date.now()),
+          price: Number(coupon.price ?? coupon.purchasePrice ?? 1),
+          value: Number(coupon.value ?? coupon.discountValue ?? 10),
+          usedAt: coupon.usedAt ?? null,
+          announcedAt: coupon.announcedAt ?? null,
+        };
+      }
+
+      function getWelcomeCoupon(user) {
+        return normalizeWelcomeCoupon(user?.welcomeCoupon);
+      }
+
+      function getCouponStatusText(user) {
+        if (!user) {
+          return "无";
+        }
+        const coupon = getWelcomeCoupon(user);
+        if (!coupon) {
+          return isNewUserOfferEligible(user) ? "可购买" : "未购买";
+        }
+        if (coupon.usedAt) {
+          return "已使用";
+        }
+        return "已购买";
+      }
+
+      function getCheckoutCouponState(user, subtotal) {
+        const coupon = getWelcomeCoupon(user);
+        if (!coupon) {
+          return {
+            hasCoupon: false,
+            usable: false,
+            discount: 0,
+            label: "尚未购买新人 1 元购优惠券",
+            note: "先点击顶部优惠入口购买 1 元券，再回到这里可抵扣 10 元。",
+          };
+        }
+
+        if (coupon.usedAt) {
+          return {
+            hasCoupon: true,
+            usable: false,
+            discount: 0,
+            label: "新人 1 元购优惠券已使用",
+            note: "这张券已经在某次结算中使用过了，每个账号只能使用一次。",
+          };
+        }
+
+        return {
+          hasCoupon: true,
+          usable: true,
+          discount: Math.min(coupon.value || couponConfig.discountValue, subtotal),
+          label: "新人 1 元购优惠券",
+          note: `该券可抵扣 ${formatMoney(coupon.value || couponConfig.discountValue)}，结算时仅可使用 1 次。`,
+        };
+      }
+
+      function generateOrderNo(prefix = "PAY") {
+        const now = new Date();
+        const stamp = [
+          now.getFullYear(),
+          String(now.getMonth() + 1).padStart(2, "0"),
+          String(now.getDate()).padStart(2, "0"),
+          String(now.getHours()).padStart(2, "0"),
+          String(now.getMinutes()).padStart(2, "0"),
+          String(now.getSeconds()).padStart(2, "0"),
+        ].join("");
+        const random = String(Math.floor(Math.random() * 9000 + 1000));
+        return `${prefix}${stamp}${random}`;
+      }
+
+      
+      function openPaymentModal(config) {
+        pendingPayment = config;
+        paymentTitle.textContent = config.title || "支付确认";
+        paymentPurpose.textContent = config.purpose || "待支付订单";
+        paymentAmount.textContent = formatMoney(config.amount || 0);
+        paymentQrHint.textContent = config.qrHint || "请扫码完成支付，支付成功后再点击“我已完成支付”。";
+        paymentDescription.textContent = config.description || "这里会显示支付说明、订单编号与当前待支付的金额。";
+        paymentOrderNo.textContent = config.orderNo || generateOrderNo();
+        paymentNote.textContent = config.note || "请通过二维码完成订单付款，支付后返回继续领取优惠券或记录订单。";
+        if (paymentConfirmBtn) {
+          paymentConfirmBtn.textContent = config.confirmText || "我已完成支付";
+        }
+        openModal(paymentModal);
+      }
+
+      function closePaymentModal(reopenReturnModal = false) {
+        pendingPayment = null;
+        closeModal(paymentModal);
+      }
+
+      function confirmPendingPayment() {
+        if (!pendingPayment) {
+          return;
+        }
+        const result = pendingPayment.onConfirm?.();
+        if (result && result.ok === false) {
+          if (paymentNote) {
+            paymentNote.textContent = result.message || "鏀浠樿繑鍥炲け璐ュ悗璇烽噸璇?";
+          }
+          return;
+        }
+        const message = result?.message || pendingPayment.successMessage || "鏀浠樺凡瀹屾垚銆?";
+        closePaymentModal();
+        alert(message);
+      }
+
       function getPurchaseButtonLabel(item) {
         const extra = shopExtras[item.id];
         if (extra.statusClass === "off") {
@@ -2872,9 +3465,15 @@
         authTabs.forEach((tab) => {
           tab.classList.toggle("active", tab.dataset.authMode === authMode);
         });
+        authCodeField.classList.toggle("hidden", authMode !== "register");
         authNicknameField.classList.toggle("hidden", authMode !== "register");
         authSubmitBtn.textContent = authMode === "register" ? "注册成为会员" : "登录";
         authPassword.autocomplete = authMode === "register" ? "new-password" : "current-password";
+        authCode.value = "";
+        if (authMode === "register") {
+          authCodeHint.textContent = "请先发送验证码，随后输入 6 位数字完成注册。";
+          authTip.textContent = "先发送邮箱验证码，再完成注册。";
+        }
       }
 
       function openAuthModal(mode = "login", message = "") {
@@ -2897,12 +3496,119 @@
       }
 
       function openQuickGuideModal() {
+        if (localStorage.getItem(quickGuideStorageKey) === "1") {
+          return;
+        }
+        if (quickGuideDontShow) {
+          quickGuideDontShow.checked = false;
+        }
         openModal(quickGuideModal);
       }
 
       function closeQuickGuideModal() {
+        if (quickGuideDontShow?.checked) {
+          localStorage.setItem(quickGuideStorageKey, "1");
+        }
         closeModal(quickGuideModal);
       }
+
+      function openWelcomeCouponModal(user) {
+        if (!user) {
+          openAuthModal("register", "先完成邮箱验证码注册，再购买新人 1 元购优惠券。");
+          return;
+        }
+        const eligible = isNewUserOfferEligible(user);
+        welcomeCouponModal.querySelector("#welcomeCouponTitle").textContent = eligible ? "新人 1 元购优惠券" : "优惠已用完";
+        const bodyNote = welcomeCouponModal.querySelector(".admin-banner");
+        if (bodyNote) {
+          bodyNote.textContent = eligible
+            ? `购买这张券只需 1 元，之后在商品结算时可抵扣 10 元。`
+            : `这个账号已经买过商品或已经购买过该券，所以不能重复购买。`;
+        }
+        const title = welcomeCouponModal.querySelector(".coupon-box-title");
+        const chip = welcomeCouponModal.querySelector(".coupon-chip");
+        const note = welcomeCouponModal.querySelector(".member-note");
+        if (title) {
+          title.textContent = eligible ? "购买价格 1 元" : "已无法重复购买";
+        }
+        if (chip) {
+          chip.textContent = eligible ? "抵扣 10 元" : "已购买 / 不可重复";
+        }
+        if (note) {
+          note.textContent = eligible
+            ? "购买后会把优惠券放进当前账号，之后在结算页面可选择使用一次。"
+            : "如果已经买过商品或已经买过这张券，就不再支持再次购买。";
+        }
+        if (buyWelcomeCouponBtn) {
+          buyWelcomeCouponBtn.disabled = !eligible;
+          buyWelcomeCouponBtn.textContent = eligible ? "1 元购买并领取" : "已购买 / 无法重复领取";
+        }
+        openModal(welcomeCouponModal);
+      }
+
+            
+      function purchaseWelcomeCouponForUser(user) {
+        if (!user) {
+          return { ok: false, message: "请先登录后再购买优惠券。" };
+        }
+        if (!isNewUserOfferEligible(user)) {
+          return { ok: false, message: "该账号已经购买过商品或已经领取过优惠券，不能重复购买。" };
+        }
+        user.welcomeCoupon = createWelcomeCoupon();
+        saveMemberState();
+        refreshMemberState();
+        renderCheckoutPreview();
+        renderShop();
+        return { ok: true, message: "新人 1 元购优惠券已到账。" };
+      }
+
+      function buildCheckoutDraft() {
+        const user = getCurrentUser();
+        if (!user || !checkoutProduct) {
+          return null;
+        }
+        const quantity = Math.max(1, Number(checkoutQty.value || 1));
+        const couponOwned = Boolean(getWelcomeCoupon(user));
+        const useCoupon = Boolean(checkoutCouponUse?.checked && couponOwned);
+        const pricing = calculateCheckoutPricing(checkoutProduct, user, quantity, useCoupon);
+        return {
+          user,
+          product: checkoutProduct,
+          quantity,
+          pricing,
+          couponApplied: Boolean(pricing.couponState.hasCoupon && pricing.couponState.usable && useCoupon),
+        };
+      }
+
+      function finalizeCheckoutOrder(draft) {
+        const { user, product, quantity, pricing, couponApplied } = draft;
+        const order = {
+          id: `order-${Date.now()}`,
+          userId: user.id,
+          productId: product.id,
+          productName: product.name,
+          quantity,
+          originalAmount: pricing.subtotal,
+          discountAmount: pricing.discount,
+          amount: pricing.finalAmount,
+          couponLabel: couponApplied ? "新人 1 元购优惠券" : "",
+          couponValue: couponApplied ? pricing.discount : 0,
+          status: "已支付",
+          createdAt: formatDateTime(),
+        };
+
+        if (couponApplied && user.welcomeCoupon) {
+          user.welcomeCoupon.usedAt = Date.now();
+        }
+
+        memberState.orders.push(order);
+        saveMemberState();
+        renderMemberBoard();
+        renderShop();
+        closeCheckoutModal();
+        return { ok: true, message: "商品订单已支付并记录到本地会员数据中。" };
+      }
+
 
       function renderTestAccounts() {
         const items = [
@@ -2978,16 +3684,23 @@
         const totalAmount = memberState.orders.reduce((sum, order) => sum + Number(order.amount || 0), 0);
         const activeMembers = memberState.users.filter((member) => member.role === "user" && countOrdersForUser(member.id) > 0).length;
 
+        if (accountRoleBadge) {
+          accountRoleBadge.textContent = adminView ? "管理员后台" : "会员后台";
+        }
+
         if (!hasUser) {
-          memberPanelTitle.textContent = "未登录状态";
-          memberPanelDesc.textContent = "登录后，普通会员会看到自己的收藏和订单；管理员邮箱登录后，会自动切换为后台总览。";
+          memberPanelTitle.textContent = "请先登录";
+          memberPanelDesc.textContent = "登录后即可查看收藏、订单和对应后台内容。";
           memberPanelContent.innerHTML = `
             <div class="admin-banner">
-              这里是会员测试区。请先点击右上角的“会员登录 / 注册”，使用邮箱完成登录或注册后继续查看收藏、订单与后台内容。
+              这里是会员测试区。请先点击右上角的“会员登录 / 注册”，使用邮箱完成登录或注册后继续查看内容。
             </div>
           `;
           memberSummary.innerHTML = "";
           memberSwitches.innerHTML = "";
+          if (adminTestPanel) {
+            adminTestPanel.hidden = true;
+          }
           return;
         }
 
@@ -3033,6 +3746,10 @@
             renderMemberBoard();
           });
         });
+
+        if (adminTestPanel) {
+          adminTestPanel.hidden = !adminView;
+        }
 
         memberPanelTitle.textContent = adminView
           ? memberMode === "orders"
@@ -3170,15 +3887,30 @@
             `;
       }
 
-      function openCheckout(productId) {
-        const product = getProductById(productId);
-        if (!product) {
+      function calculateCheckoutPricing(product, user, quantity, useCoupon) {
+        const subtotal = priceToNumber(product.price) * quantity;
+        const couponState = getCheckoutCouponState(user, subtotal);
+        const discount = useCoupon && couponState.hasCoupon && couponState.usable ? couponState.discount : 0;
+        const finalAmount = useCoupon && couponState.hasCoupon && couponState.usable ? Math.max(1, subtotal - discount) : subtotal;
+        return {
+          subtotal,
+          discount,
+          finalAmount,
+          couponState,
+        };
+      }
+
+      function renderCheckoutPreview() {
+        if (!checkoutProduct) {
           return;
         }
-        checkoutProduct = product;
-        checkoutTitle.textContent = `结算确认 · ${product.name}`;
-        const extra = shopExtras[product.id];
+
         const currentUser = getCurrentUser();
+        const quantity = Math.max(1, Number(checkoutQty.value || 1));
+        const couponOwned = Boolean(getWelcomeCoupon(currentUser));
+        const pricing = calculateCheckoutPricing(checkoutProduct, currentUser, quantity, Boolean(checkoutCouponUse?.checked && couponOwned));
+        const extra = shopExtras[checkoutProduct.id];
+
         checkoutSummary.innerHTML = `
           <div class="checkout-item">
             <div class="k">当前会员</div>
@@ -3186,14 +3918,58 @@
           </div>
           <div class="checkout-item">
             <div class="k">商品信息</div>
-            <div class="v">${product.name}</div>
+            <div class="v">${checkoutProduct.name}</div>
+          </div>
+          <div class="checkout-item">
+            <div class="k">数量 / 小计</div>
+            <div class="v">${quantity} 件 · ${formatMoney(pricing.subtotal)}</div>
+          </div>
+          <div class="checkout-item">
+            <div class="k">新人券抵扣</div>
+            <div class="v">${pricing.discount > 0 ? `- ${formatMoney(pricing.discount)}` : "暂无可抵扣"}</div>
+          </div>
+          <div class="checkout-item">
+            <div class="k">应付金额</div>
+            <div class="v">${formatMoney(pricing.finalAmount)}</div>
           </div>
           <div class="checkout-item">
             <div class="k">状态</div>
-            <div class="v">${extra.statusText} · ${product.price} · ${product.size}</div>
+            <div class="v">${extra.statusText} · ${checkoutProduct.price} · ${checkoutProduct.size}</div>
           </div>
         `;
+
+        checkoutCouponBox.classList.remove("hidden");
+        if (couponOwned) {
+          checkoutCouponUseRow.classList.remove("hidden");
+          openCouponPurchaseFromCheckout.classList.add("hidden");
+          checkoutCouponStatusChip.textContent = pricing.couponState.usable ? "可使用" : "已使用";
+                    checkoutCouponUse.disabled = !pricing.couponState.usable;
+          checkoutCouponUse.parentElement?.classList.toggle("is-disabled", !pricing.couponState.usable);
+          checkoutCouponLabel.textContent = pricing.couponState.label;
+          checkoutCouponNote.textContent = pricing.couponState.note;
+        } else {
+          checkoutCouponUseRow.classList.add("hidden");
+          openCouponPurchaseFromCheckout.classList.remove("hidden");
+          checkoutCouponStatusChip.textContent = currentUser ? "尚未购买" : "请先登录";
+          checkoutCouponUse.checked = false;
+          checkoutCouponUse.disabled = true;
+          checkoutCouponUse.parentElement?.classList.add("is-disabled");
+          checkoutCouponLabel.textContent = "暂未购买优惠券";
+          checkoutCouponNote.textContent = currentUser
+            ? "先点击顶部新人优惠入口购买 1 元券，购买后回来这里可抵扣 10 元。"
+            : "请先登录后再购买新人 1 元购优惠券。";
+        }
+      }
+
+      function openCheckout(productId) {
+        const product = getProductById(productId);
+        if (!product) {
+          return;
+        }
+        checkoutProduct = product;
+        checkoutTitle.textContent = `结算确认 · ${product.name}`;
         checkoutQty.value = "1";
+        renderCheckoutPreview();
         openModal(checkoutModal);
       }
 
@@ -3222,6 +3998,7 @@
         const email = authEmail.value.trim().toLowerCase();
         const password = authPassword.value.trim();
         const nickname = authNickname.value.trim() || "新会员";
+        const verifyCode = authCode.value.trim();
 
         if (!email || !password) {
           authTip.textContent = "请先填写邮箱和密码。";
@@ -3237,6 +4014,21 @@
             authTip.textContent = "这个邮箱已经注册过了，请直接登录。";
             return;
           }
+          const verifyRecord = getVerificationRecord(email);
+          if (!verifyRecord) {
+            authTip.textContent = "请先发送 6 位邮箱验证码。";
+            if (authCodeHint) {
+              authCodeHint.textContent = "验证码还没发送，先点击右侧按钮获取验证码。";
+            }
+            return;
+          }
+          if (verifyCode.length !== 6 || verifyCode !== verifyRecord.code) {
+            authTip.textContent = "验证码不正确，请重新输入。";
+            if (authCodeHint) {
+              authCodeHint.textContent = "请输入正确的 6 位验证码后再继续。";
+            }
+            return;
+          }
 
           const newUser = {
             id: `user-${Date.now()}`,
@@ -3245,9 +4037,16 @@
             nickname,
             role: "user",
             createdAt: formatDateTime(),
+            emailVerified: true,
             favorites: [],
+            welcomeCoupon: null,
           };
 
+          const verifyMap = loadVerificationMap();
+          delete verifyMap[email];
+          saveVerificationMap(verifyMap);
+
+          newUser.cartItems = [];
           memberState.users.push(newUser);
           memberState.sessionUserId = newUser.id;
           memberMode = "favorites";
@@ -3257,6 +4056,7 @@
           showAccountShell();
           authTip.textContent = "注册成功，已自动登录。";
           closeAuthModal();
+          setTimeout(() => openWelcomeCouponModal(newUser), 120);
           return;
         }
 
@@ -3280,34 +4080,32 @@
         closeAuthModal();
       }
 
-      function handleOrderSubmit() {
-        const user = getCurrentUser();
-        if (!user || !checkoutProduct) {
+      
+      
+            function handleOrderSubmit() {
+        const draft = buildCheckoutDraft();
+        if (!draft) {
           return;
         }
-
-        const quantity = Math.max(1, Number(checkoutQty.value || 1));
-        const amount = priceToNumber(checkoutProduct.price) * quantity;
-        const order = {
-          id: `order-${Date.now()}`,
-          userId: user.id,
-          productId: checkoutProduct.id,
-          productName: checkoutProduct.name,
-          quantity,
-          amount,
-          status: "已支付",
-          createdAt: formatDateTime(),
-        };
-
-        memberState.orders.push(order);
-        saveMemberState();
-        renderMemberBoard();
-        renderShop();
         closeCheckoutModal();
-        alert("订单已提交并记录到本地会员数据中。");
+        openPaymentModal({
+          title: `商品支付确认 · ${draft.product.name}`,
+          purpose: "商品结算支付",
+          amount: draft.pricing.finalAmount,
+          description: `本次订单：${draft.product.name} × ${draft.quantity}`,
+          note: draft.couponApplied
+            ? "扫码完成支付后，订单会记录到本地会员数据中，并自动标记新人券已使用。"
+            : "扫码完成支付后，订单会记录到本地会员数据中。",
+          confirmText: "我已完成支付",
+          successMessage: "商品订单已支付并记录到本地会员数据中。",
+          returnModalId: "checkoutModal",
+          onConfirm: () => finalizeCheckoutOrder(draft),
+        });
       }
 
       function showHomeShell() {
+
+
         currentShell = "home";
         mainShell.hidden = false;
         accountView.hidden = true;
@@ -3428,7 +4226,75 @@
 
       openChat.addEventListener("click", () => openModal(chatModal));
       openGuideBtn.addEventListener("click", openGuideModal);
+      openNewUserOfferBtn?.addEventListener("click", () => {
+        const user = getCurrentUser();
+        if (!user) {
+          openAuthModal("register", "注册后即可使用新人 1 元购优惠券。");
+          return;
+        }
+        openWelcomeCouponModal(user);
+      });
+      sendVerifyCodeBtn?.addEventListener("click", () => {
+        const email = authEmail.value.trim().toLowerCase();
+        const result = sendVerificationCode(email);
+        authTip.textContent = result.ok ? `验证码已发送到 ${email}，本地预览码：${result.code}` : result.message;
+        if (authCodeHint) {
+          authCodeHint.textContent = result.ok
+            ? `6 位验证码已生成，本地预览码：${result.code}`
+            : "请先填写邮箱，再发送验证码。";
+        }
+        if (result.ok) {
+          authCodeField.classList.remove("hidden");
+          authCode.focus();
+        }
+      });
+      
+      buyWelcomeCouponBtn?.addEventListener("click", () => {
+        const user = getCurrentUser();
+        if (!user) {
+          closeModal(welcomeCouponModal);
+          openAuthModal("register", "请先完成邮箱验证码注册，再购买新人 1 元购优惠券。");
+          return;
+        }
+        const eligible = isNewUserOfferEligible(user);
+        if (!eligible) {
+          if (welcomeCouponNote) {
+            welcomeCouponNote.textContent = "这个账号已经购买过商品或已经领取过该券，不能重复购买。";
+          }
+          return;
+        }
+        closeModal(welcomeCouponModal);
+        openPaymentModal({
+          title: "新人 1 元购优惠券支付",
+          purpose: "优惠券购买支付",
+          amount: couponConfig.purchasePrice,
+          description: "支付 1 元后可获得10 元抵扣券，后续在商品结算时使用一次。",
+          note: "支付成功后，优惠券会自动发放到当前账号，可在商品结算时抵扣 10 元。",
+          confirmText: "我已完成支付",
+          successMessage: "新人 1 元购优惠券已到账。",
+          orderNo: generateOrderNo("COUPON"),
+          returnModalId: "welcomeCouponModal",
+          onConfirm: () => purchaseWelcomeCouponForUser(user),
+        });
+      });
+      openCouponPurchaseFromCheckout?.addEventListener("click", () => {
+
+        const user = getCurrentUser();
+        if (!user) {
+          openAuthModal("register", "请先完成邮箱验证码注册，再购买优惠券。");
+          return;
+        }
+        openWelcomeCouponModal(user);
+      });
+      welcomeCouponGotItBtn.addEventListener("click", () => closeModal(welcomeCouponModal));
+      paymentConfirmBtn?.addEventListener("click", confirmPendingPayment);
+      paymentCancelBtn?.addEventListener("click", () => closePaymentModal(true));
+      checkoutQty.addEventListener("input", renderCheckoutPreview);
+      checkoutCouponUse.addEventListener("change", renderCheckoutPreview);
       quickGuideDetailBtn.addEventListener("click", () => {
+        if (quickGuideDontShow?.checked) {
+          localStorage.setItem(quickGuideStorageKey, "1");
+        }
         closeQuickGuideModal();
         openGuideModal();
       });
@@ -3437,10 +4303,14 @@
         openAuthModal("login", "登录后即可继续购买。");
       });
 
-      [detailModal, chatModal, guideModal, quickGuideModal].forEach((modal) => {
+      [detailModal, chatModal, guideModal, quickGuideModal, welcomeCouponModal, paymentModal, checkoutModal].forEach((modal) => {
         modal.addEventListener("click", (event) => {
           if (event.target === modal) {
-            closeModal(modal);
+            if (modal.id === "quickGuideModal") {
+              closeQuickGuideModal();
+            } else {
+              closeModal(modal);
+            }
           }
         });
       });
@@ -3448,7 +4318,12 @@
       document.addEventListener("click", (event) => {
         const closeTarget = event.target.closest("[data-close]");
         if (closeTarget) {
-          closeModal(document.getElementById(closeTarget.dataset.close));
+          const targetModal = document.getElementById(closeTarget.dataset.close);
+          if (targetModal?.id === "quickGuideModal") {
+            closeQuickGuideModal();
+          } else {
+            closeModal(targetModal);
+          }
         }
       });
 
@@ -3458,13 +4333,14 @@
           closeModal(chatModal);
           closeModal(authModal);
           closeModal(guideModal);
-          closeModal(quickGuideModal);
+          closeQuickGuideModal();
           closeModal(checkoutModal);
+          closeModal(welcomeCouponModal);
         }
       });
 
       setTimeout(() => {
-        if (!quickGuideModal.classList.contains("open")) {
+        if (localStorage.getItem(quickGuideStorageKey) !== "1" && !quickGuideModal.classList.contains("open")) {
           openQuickGuideModal();
         }
       }, 180);
