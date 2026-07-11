@@ -4053,7 +4053,6 @@
           saveMemberState();
           refreshMemberState();
           renderShop();
-          showAccountShell();
           authTip.textContent = "注册成功，已自动登录。";
           closeAuthModal();
           setTimeout(() => openWelcomeCouponModal(newUser), 120);
@@ -4075,7 +4074,6 @@
         saveMemberState();
         refreshMemberState();
         renderShop();
-        showAccountShell();
         authTip.textContent = "登录成功。";
         closeAuthModal();
       }
@@ -4106,9 +4104,10 @@
       function showHomeShell() {
 
 
-        currentShell = "home";
-        mainShell.hidden = false;
-        accountView.hidden = true;
+        const stayOnAccount = currentShell === "account";
+        currentShell = stayOnAccount ? "account" : "home";
+        mainShell.hidden = stayOnAccount;
+        accountView.hidden = !stayOnAccount;
         window.scrollTo({ top: 0, behavior: "smooth" });
         syncMemberButtons();
       }
@@ -4144,10 +4143,10 @@
 
       function refreshMemberState() {
         memberState = normalizeMemberState(memberState);
-        const user = getCurrentUser();
-        currentShell = user ? "account" : "home";
-        mainShell.hidden = Boolean(user);
-        accountView.hidden = !user;
+        const stayOnAccount = currentShell === "account";
+        currentShell = stayOnAccount ? "account" : "home";
+        mainShell.hidden = stayOnAccount;
+        accountView.hidden = !stayOnAccount;
         syncMemberButtons();
         renderTestAccounts();
         renderMemberBoard();
